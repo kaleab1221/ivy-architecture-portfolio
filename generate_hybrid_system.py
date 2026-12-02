@@ -99,7 +99,7 @@ def theme_toggle_button():
 def render_professional_footer(home_prefix=""):
     return f"""  <footer id="contact" class="editorial-footer">
     <div class="editorial-container">
-      <!-- Top Studio Identity & Direct Contact Bar -->
+      <!-- Contact Header: Brand Lockup & Direct Studio Channels -->
       <div class="footer-top-row">
         <div class="footer-brand-lockup">
           <a href="{home_prefix}index.html" class="footer-brand-logo" aria-label="IVY Home">IVY</a>
@@ -109,19 +109,25 @@ def render_professional_footer(home_prefix=""):
           </div>
         </div>
         <div class="footer-quick-comms">
-          <a href="tel:+251911234567" class="footer-quick-link" title="Studio Telephone">
-            <span class="quick-icon">TEL</span> +251 91 123 4567
+          <a href="tel:+251911234567" class="footer-quick-link" title="Call Studio">
+            <span class="quick-icon">TEL</span>
+            <span>+251 91 123 4567</span>
           </a>
-          <a href="mailto:info@ivyconstruction.com" class="footer-quick-link" title="General & Project Inquiries">
-            <span class="quick-icon">EMAIL</span> info@ivyconstruction.com
+          <a href="mailto:info@ivyconstruction.com" class="footer-quick-link" title="Email Studio">
+            <span class="quick-icon">EMAIL</span>
+            <span>info@ivyconstruction.com</span>
           </a>
           <a href="https://wa.me/251911234567?text=Hello%20IVY%20Architecture,%20I%20would%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-pill">
-            WhatsApp Studio &rarr;
+            <svg class="wa-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>WhatsApp Studio</span>
+            <span class="wa-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
 
-      <!-- Structured 3-Column Practice Footer -->
+      <!-- Office Location Columns (3 Balanced Columns on Desktop) -->
       <div class="footer-main-grid">
         <!-- Col 1: Addis Ababa -->
         <div class="footer-grid-col">
@@ -130,13 +136,13 @@ def render_professional_footer(home_prefix=""):
             <h4 class="footer-col-title">Addis Ababa</h4>
           </div>
           <p class="footer-col-role">Head Studio &amp; Engineering Office</p>
-          <div class="footer-address-box">
-            <p class="footer-address-line">Alem Building, 4th Floor</p>
-            <p class="footer-address-line">Bole Commercial District</p>
-            <p class="footer-address-line">Addis Ababa, Ethiopia</p>
-          </div>
+          <address class="footer-address-box">
+            <span class="footer-address-line">Alem Building, 4th Floor</span>
+            <span class="footer-address-line">Bole Commercial District</span>
+            <span class="footer-address-line">Addis Ababa, Ethiopia</span>
+          </address>
           <div class="footer-col-contact">
-            <p><a href="mailto:addis@ivyconstruction.com">addis@ivyconstruction.com</a></p>
+            <a href="mailto:addis@ivyconstruction.com" class="footer-office-email">addis@ivyconstruction.com</a>
           </div>
         </div>
 
@@ -147,13 +153,13 @@ def render_professional_footer(home_prefix=""):
             <h4 class="footer-col-title">Juba</h4>
           </div>
           <p class="footer-col-role">Regional Site &amp; Project Office</p>
-          <div class="footer-address-box">
-            <p class="footer-address-line">Ministry Road</p>
-            <p class="footer-address-line">Central Commercial Sector</p>
-            <p class="footer-address-line">Juba, South Sudan</p>
-          </div>
+          <address class="footer-address-box">
+            <span class="footer-address-line">Ministry Road</span>
+            <span class="footer-address-line">Central Commercial Sector</span>
+            <span class="footer-address-line">Juba, South Sudan</span>
+          </address>
           <div class="footer-col-contact">
-            <p><a href="mailto:juba@ivyconstruction.com">juba@ivyconstruction.com</a></p>
+            <a href="mailto:juba@ivyconstruction.com" class="footer-office-email">juba@ivyconstruction.com</a>
           </div>
         </div>
 
@@ -164,21 +170,21 @@ def render_professional_footer(home_prefix=""):
             <h4 class="footer-col-title">Erbil</h4>
           </div>
           <p class="footer-col-role">Procurement &amp; Supply Logistics</p>
-          <div class="footer-address-box">
-            <p class="footer-address-line">Gulan Logistics Corridor</p>
-            <p class="footer-address-line">Supply &amp; Staging Center</p>
-            <p class="footer-address-line">Erbil, Kurdistan Region, Iraq</p>
-          </div>
+          <address class="footer-address-box">
+            <span class="footer-address-line">Gulan Logistics Corridor</span>
+            <span class="footer-address-line">Supply &amp; Staging Center</span>
+            <span class="footer-address-line">Erbil, Kurdistan Region, Iraq</span>
+          </address>
         </div>
       </div>
 
-      <!-- Clean Bottom Copyright & Back to Top -->
+      <!-- Subtle Copyright Row & Consistent Back-to-Top Control -->
       <div class="footer-bottom-bar">
         <p class="footer-copyright">
           <strong>&copy; 2026 IVY Architecture &amp; Construction Co. Ltd.</strong> &middot; All Rights Reserved.
         </p>
         <button id="footerBackToTop" class="footer-back-to-top-icon" type="button" aria-label="Back to top" title="Back to top">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 15l-6-6-6 6"/>
           </svg>
         </button>
@@ -927,9 +933,6 @@ homepage_html = f"""<!DOCTYPE html>
           <a href="#featured" class="btn-editorial-primary">
             Selected Projects
           </a>
-          <a href="#portfolio" class="btn-editorial-secondary">
-            All Works (33)
-          </a>
           <a href="https://wa.me/251911234567" target="_blank" rel="noopener noreferrer" class="btn-editorial-secondary">
             WhatsApp Studio &rarr;
           </a>
@@ -1044,37 +1047,9 @@ homepage_html = f"""<!DOCTYPE html>
           </button>
         </div>
 
-        <!-- Toolbar: Instant Live Search, Region/Status Filters & Counter -->
-        <div class="portfolio-toolbar">
-          <div class="portfolio-toolbar-controls">
-            <div class="project-search-wrapper">
-              <svg class="project-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="search" id="projectSearchInput" class="project-search-input" placeholder="Search title, city, client..." aria-label="Search portfolio projects">
-            </div>
-            <select id="portfolioCountryFilter" class="portfolio-filter-select" aria-label="Filter by region">
-              <option value="all">All Regions</option>
-              <option value="Ethiopia">Ethiopia</option>
-              <option value="South Sudan">South Sudan</option>
-              <option value="Iraq">Iraq</option>
-            </select>
-            <select id="portfolioStatusFilter" class="portfolio-filter-select" aria-label="Filter by status">
-              <option value="all">All Statuses</option>
-              <option value="completed">Completed</option>
-              <option value="construction">Under Construction</option>
-              <option value="design">Under Design</option>
-            </select>
-            <button type="button" id="resetPortfolioFilters" class="portfolio-reset-btn" hidden>Reset</button>
-          </div>
-          <div id="gridCountIndicator" class="portfolio-count-indicator">Showing 33 of 33 projects</div>
-        </div>
-
         <!-- 4-Column Architectural Project Grid with Full-View Studio Framing -->
         <div id="projectsGrid" class="projects-grid">
           {cards_html}
-        </div>
-        <div id="portfolioEmptyState" class="portfolio-empty-state" hidden>
-          <p class="portfolio-empty-title">No commissions match the active filters or search query.</p>
-          <button type="button" id="emptyResetBtn" class="btn-editorial-secondary">Reset All Filters</button>
         </div>
       </div>
     </section>
