@@ -212,9 +212,6 @@ def render_mobile_drawer(home_prefix=""):
       <a href="{home_prefix}index.html#contact" class="mobile-nav-item">Contact</a>
     </nav>
     <div class="mobile-nav-contact-footer">
-      <a href="{home_prefix}IVY-CONSTRUCTION-PORTFOLIO.pdf" download class="btn-editorial-primary mobile-drawer-pdf">
-        Monograph PDF
-      </a>
       <a href="https://wa.me/251911234567" target="_blank" rel="noopener noreferrer" class="btn-editorial-whatsapp">
         WhatsApp Studio &rarr;
       </a>
@@ -413,9 +410,6 @@ for i, p in enumerate(PROJECTS):
       <div class="header-tools">
         {theme_toggle_button()}
         <a href="../index.html#contact" class="nav-contact-btn">Contact</a>
-        <a href="../IVY-CONSTRUCTION-PORTFOLIO.pdf" download class="monograph-btn" title="Download Monograph PDF">
-          Monograph PDF
-        </a>
         <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span class="menu-bar"></span>
           <span class="menu-bar"></span>
@@ -888,9 +882,6 @@ homepage_html = f"""<!DOCTYPE html>
       <div class="header-tools">
         {theme_toggle_button()}
         <a href="#contact" class="nav-contact-btn">Contact</a>
-        <a href="IVY-CONSTRUCTION-PORTFOLIO.pdf" download class="monograph-btn" title="Download Official Monograph (81 Pages PDF)">
-          Monograph PDF
-        </a>
         <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span class="menu-bar"></span>
           <span class="menu-bar"></span>
