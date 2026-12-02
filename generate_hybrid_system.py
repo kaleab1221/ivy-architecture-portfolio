@@ -844,19 +844,19 @@ homepage_html = f"""<!DOCTYPE html>
   }}
   </script>
   <script>
-    if ('scrollRestoration' in history) {
+    if ('scrollRestoration' in history) {{
       history.scrollRestoration = 'manual';
-    }
-    (function () {
+    }}
+    (function () {{
       var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
       var isReload = navEntries && navEntries.length > 0 && navEntries[0].type === 'reload';
-      if (isReload) {
-        if (window.location.hash) {
+      if (isReload) {{
+        if (window.location.hash) {{
           history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
+        }}
         window.scrollTo(0, 0);
-      }
-    })();
+      }}
+    }})();
   </script>
 </head>
 <body class="editorial-page home-page">
