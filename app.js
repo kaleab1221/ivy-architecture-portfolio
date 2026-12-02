@@ -724,56 +724,25 @@
   }
 
   // ============================================================================
-  // 9. HERO INTERACTIVE ARCHITECTURAL SHOWCASE & PARALLAX CONTROLLER
+  // 9. HERO AUTOMATIC PORTFOLIO SHOWCASE & ARCHITECTURAL PARALLAX CONTROLLER
   // ============================================================================
   function initHeroShowcase() {
     const heroSection = document.getElementById('hero');
     const imageWrap = document.getElementById('heroImageWrap');
     const slides = Array.from(document.querySelectorAll('.hero-slide'));
-    const tabs = Array.from(document.querySelectorAll('.hero-plate-tab'));
-    const dock = document.getElementById('heroPlateDock');
-    const codeEl = document.getElementById('heroPlateCode');
-    const titleEl = document.getElementById('heroPlateTitle');
-    const dossierLinkEl = document.getElementById('heroPlateDossierLink');
 
-    if (!heroSection || slides.length === 0 || tabs.length === 0) return;
+    if (!heroSection || slides.length === 0) return;
 
     let activeIndex = 0;
-    let isPaused = false;
     let isHeroVisible = true;
     let cycleTimer = null;
-    const CYCLE_MS = 6500;
+    const CYCLE_MS = 5500;
 
-    function restartProgress(tabEl) {
-      const bar = tabEl.querySelector('.plate-tab-progress');
-      if (!bar) return;
-      bar.style.animation = 'none';
-      void bar.offsetWidth;
-      bar.style.animation = '';
-    }
-
-    function selectSlide(nextIndex, isUserAction) {
-      const normalized = ((nextIndex % slides.length) + slides.length) % slides.length;
-      if (normalized === activeIndex && !isUserAction) return;
-
-      activeIndex = normalized;
-
+    function advanceSlide() {
+      activeIndex = (activeIndex + 1) % slides.length;
       slides.forEach((slide, i) => {
         slide.classList.toggle('is-active', i === activeIndex);
       });
-
-      tabs.forEach((tab, i) => {
-        const isCurrent = i === activeIndex;
-        tab.classList.toggle('is-active', isCurrent);
-        tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-        if (isCurrent) {
-          restartProgress(tab);
-          if (codeEl && tab.dataset.code) codeEl.textContent = tab.dataset.code;
-          if (titleEl && tab.dataset.fullTitle) titleEl.textContent = tab.dataset.fullTitle;
-          if (dossierLinkEl && tab.dataset.href) dossierLinkEl.setAttribute('href', tab.dataset.href);
-        }
-      });
-
       scheduleNext();
     }
 
@@ -782,55 +751,8 @@
         clearTimeout(cycleTimer);
         cycleTimer = null;
       }
-      if (prefersReducedMotion || isPaused || !isHeroVisible || document.hidden) return;
-      cycleTimer = setTimeout(() => {
-        selectSlide(activeIndex + 1, false);
-      }, CYCLE_MS);
-    }
-
-    function setPaused(paused) {
-      isPaused = paused;
-      if (dock) dock.classList.toggle('is-paused', paused);
-      if (paused) {
-        if (cycleTimer) {
-          clearTimeout(cycleTimer);
-          cycleTimer = null;
-        }
-      } else {
-        restartProgress(tabs[activeIndex]);
-        scheduleNext();
-      }
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => {
-        selectSlide(index, true);
-      });
-
-      tab.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          const next = (index + 1) % tabs.length;
-          tabs[next].focus();
-          selectSlide(next, true);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const prev = (index - 1 + tabs.length) % tabs.length;
-          tabs[prev].focus();
-          selectSlide(prev, true);
-        }
-      });
-    });
-
-    if (dock) {
-      dock.addEventListener('mouseenter', () => setPaused(true));
-      dock.addEventListener('mouseleave', () => setPaused(false));
-      dock.addEventListener('focusin', () => setPaused(true));
-      dock.addEventListener('focusout', (e) => {
-        if (!dock.contains(e.relatedTarget)) {
-          setPaused(false);
-        }
-      });
+      if (prefersReducedMotion || slides.length < 2 || !isHeroVisible || document.hidden) return;
+      cycleTimer = setTimeout(advanceSlide, CYCLE_MS);
     }
 
     if ('IntersectionObserver' in window) {
@@ -838,15 +760,15 @@
         (entries) => {
           entries.forEach((entry) => {
             isHeroVisible = entry.isIntersecting;
-            if (isHeroVisible && !isPaused) {
+            if (isHeroVisible) {
               scheduleNext();
-            } else if (!isHeroVisible && cycleTimer) {
+            } else if (cycleTimer) {
               clearTimeout(cycleTimer);
               cycleTimer = null;
             }
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0.1 }
       );
       heroObserver.observe(heroSection);
     }
@@ -855,12 +777,12 @@
       if (document.hidden && cycleTimer) {
         clearTimeout(cycleTimer);
         cycleTimer = null;
-      } else if (!document.hidden && !isPaused && isHeroVisible) {
+      } else if (!document.hidden && isHeroVisible) {
         scheduleNext();
       }
     });
 
-    // Subtle smoothed cursor elevation parallax + drafting grid spotlight on desktop
+    // Subtle smoothed cursor elevation parallax + blueprint grid spotlight on desktop
     const canFineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (imageWrap && canFineHover && !prefersReducedMotion) {
       let targetX = 0;
@@ -887,8 +809,8 @@
         if (!rect.width || !rect.height) return;
         const normX = (e.clientX - rect.left) / rect.width - 0.5;
         const normY = (e.clientY - rect.top) / rect.height - 0.5;
-        targetX = -normX * 18;
-        targetY = -normY * 12;
+        targetX = -normX * 20;
+        targetY = -normY * 14;
 
         imageWrap.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width * 100).toFixed(1)}%`);
         imageWrap.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height * 100).toFixed(1)}%`);
@@ -903,6 +825,25 @@
         imageWrap.style.setProperty('--my', '45%');
         if (!rafId) rafId = requestAnimationFrame(tickParallax);
       });
+    }
+
+    // Subtle scroll-depth architectural parallax
+    if (imageWrap && !prefersReducedMotion) {
+      let scrollTicking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            const heroH = heroSection.offsetHeight || 900;
+            const sy = Math.min(window.scrollY, heroH) * 0.14;
+            imageWrap.style.setProperty('--sy', `${sy.toFixed(1)}px`);
+            scrollTicking = false;
+          });
+        },
+        { passive: true }
+      );
     }
 
     scheduleNext();
