@@ -2046,11 +2046,11 @@ button {
   transform: translateY(-1px);
 }
 
-/* Main Structured 4-Column Practice Footer Grid */
+/* Main Structured 3-Column Office Grid */
 .footer-main-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1.15fr 1.15fr 0.85fr;
-  gap: clamp(2rem, 3.2vw, 4rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 4vw, 5.5rem);
   padding-bottom: clamp(2.5rem, 4vh, 4rem);
   border-bottom: 1px solid var(--rule-subtle);
 }
@@ -2249,7 +2249,7 @@ button {
   transform: translateY(-2px);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
   .footer-top-row {
     flex-direction: column;
     align-items: flex-start;
