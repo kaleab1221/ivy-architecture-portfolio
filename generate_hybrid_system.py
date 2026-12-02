@@ -99,109 +99,112 @@ def theme_toggle_button():
 def render_professional_footer(home_prefix=""):
     return f"""  <footer id="contact" class="editorial-footer">
     <div class="editorial-container">
-      <!-- Top Studio Identity & Quick Communications -->
+      <!-- Top Studio Identity & Direct Contact Bar -->
       <div class="footer-top-row">
         <div class="footer-brand-lockup">
           <a href="{home_prefix}index.html" class="footer-brand-logo" aria-label="IVY Home">IVY</a>
           <div class="footer-brand-meta">
             <span class="footer-brand-sub">Architecture &middot; Engineering &middot; Construction</span>
-            <span class="footer-brand-credentials">Grade-1 General Contractor &middot; ISO 9001:2015 Certified Practice</span>
+            <span class="footer-brand-credentials">Addis Ababa &middot; Juba &middot; Erbil</span>
           </div>
         </div>
         <div class="footer-quick-comms">
-          <a href="tel:+251911234567" class="footer-quick-link" title="Direct Phone">
-            <span class="quick-icon">TEL:</span> +251 91 123 4567
+          <a href="tel:+251911234567" class="footer-quick-link" title="Studio Telephone">
+            <span class="quick-icon">TEL</span> +251 91 123 4567
           </a>
-          <a href="mailto:info@ivyconstruction.com" class="footer-quick-link" title="Executive Inquiries">
-            <span class="quick-icon">EMAIL:</span> info@ivyconstruction.com
+          <a href="mailto:info@ivyconstruction.com" class="footer-quick-link" title="General & Project Inquiries">
+            <span class="quick-icon">EMAIL</span> info@ivyconstruction.com
           </a>
           <a href="https://wa.me/251911234567?text=Hello%20IVY%20Architecture,%20I%20would%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-pill">
-            WhatsApp Bureau &rarr;
+            WhatsApp Studio &rarr;
           </a>
         </div>
       </div>
 
-      <!-- Main Structured Architectural Grid -->
+      <!-- Structured 4-Column Practice Footer -->
       <div class="footer-main-grid">
-        <!-- Col 1: Addis Ababa Principal Studio [HQ] -->
+        <!-- Col 1: Addis Ababa -->
         <div class="footer-grid-col">
           <div class="footer-col-header">
             <span class="footer-col-num">01</span>
-            <h4 class="footer-col-title">Addis Ababa [HQ]</h4>
+            <h4 class="footer-col-title">Addis Ababa</h4>
           </div>
-          <p class="footer-col-role">Principal Architecture &amp; Engineering Studio</p>
+          <p class="footer-col-role">Head Studio &amp; Engineering Office</p>
           <div class="footer-address-box">
-            <p class="footer-address-line">Bole Commercial District</p>
             <p class="footer-address-line">Alem Building, 4th Floor</p>
+            <p class="footer-address-line">Bole Commercial District</p>
             <p class="footer-address-line">Addis Ababa, Ethiopia</p>
           </div>
           <div class="footer-col-contact">
-            <p>Email: <a href="mailto:addis@ivyconstruction.com">addis@ivyconstruction.com</a></p>
+            <p><a href="mailto:addis@ivyconstruction.com">addis@ivyconstruction.com</a></p>
           </div>
         </div>
 
-        <!-- Col 2: Juba Regional Operations Bureau -->
+        <!-- Col 2: Juba -->
         <div class="footer-grid-col">
           <div class="footer-col-header">
             <span class="footer-col-num">02</span>
-            <h4 class="footer-col-title">Juba Bureau</h4>
+            <h4 class="footer-col-title">Juba</h4>
           </div>
-          <p class="footer-col-role">Regional Operations &amp; Ground Superintendence</p>
+          <p class="footer-col-role">Regional Site &amp; Project Office</p>
           <div class="footer-address-box">
-            <p class="footer-address-line">Central Commercial Sector</p>
             <p class="footer-address-line">Ministry Road</p>
-            <p class="footer-address-line">Juba, Republic of South Sudan</p>
+            <p class="footer-address-line">Central Commercial Sector</p>
+            <p class="footer-address-line">Juba, South Sudan</p>
           </div>
           <div class="footer-col-contact">
-            <p>Email: <a href="mailto:juba@ivyconstruction.com">juba@ivyconstruction.com</a></p>
+            <p><a href="mailto:juba@ivyconstruction.com">juba@ivyconstruction.com</a></p>
           </div>
         </div>
 
-        <!-- Col 3: Erbil International Logistics Partner -->
+        <!-- Col 3: Erbil -->
         <div class="footer-grid-col">
           <div class="footer-col-header">
             <span class="footer-col-num">03</span>
-            <h4 class="footer-col-title">Erbil Bureau</h4>
+            <h4 class="footer-col-title">Erbil</h4>
           </div>
-          <p class="footer-col-role">Logistics &amp; Prefabrication Partner</p>
+          <p class="footer-col-role">Procurement &amp; Supply Logistics</p>
           <div class="footer-address-box">
-            <p class="footer-address-line">Specialized Procurement Center</p>
             <p class="footer-address-line">Gulan Logistics Corridor</p>
+            <p class="footer-address-line">Supply &amp; Staging Center</p>
             <p class="footer-address-line">Erbil, Kurdistan Region, Iraq</p>
           </div>
           <div class="footer-col-contact">
-            <p>Tenders: <a href="mailto:tenders@ivyconstruction.com">tenders@ivyconstruction.com</a></p>
-            <p>Email: <a href="mailto:logistics@ivyconstruction.com">logistics@ivyconstruction.com</a></p>
+            <p><a href="mailto:logistics@ivyconstruction.com">logistics@ivyconstruction.com</a></p>
+            <p><a href="mailto:tenders@ivyconstruction.com">tenders@ivyconstruction.com</a></p>
           </div>
         </div>
 
-        <!-- Col 4: Practice Index & Navigation -->
+        <!-- Col 4: Directory -->
         <div class="footer-grid-col">
           <div class="footer-col-header">
             <span class="footer-col-num">04</span>
-            <h4 class="footer-col-title">Practice Index</h4>
+            <h4 class="footer-col-title">Directory</h4>
           </div>
-          <nav class="footer-index-nav">
-            <a href="{home_prefix}#hero">Home &mdash; Overview</a>
-            <a href="{home_prefix}#featured">Featured Works</a>
-            <a href="{home_prefix}#portfolio">Portfolio Grid (33 Works)</a>
-            <a href="{home_prefix}#services">Integrated Disciplines</a>
-            <a href="{home_prefix}#credentials">Statutory Credentials</a>
-            <a href="{home_prefix}#leadership">Executive Leadership</a>
+          <nav class="footer-index-nav" aria-label="Footer Navigation">
+            <a href="{home_prefix}#hero">Home</a>
+            <a href="{home_prefix}#featured">Selected Works</a>
+            <a href="{home_prefix}#portfolio">All Projects (33)</a>
+            <a href="{home_prefix}#services">Services</a>
+            <a href="{home_prefix}#credentials">Registration</a>
+            <a href="{home_prefix}#leadership">Studio Teams</a>
           </nav>
         </div>
       </div>
 
-      <!-- Clean Minimal Sub-Footer Bar with Icon-Only Back to Top -->
+      <!-- Clean Bottom Copyright & Back to Top -->
       <div class="footer-bottom-bar">
         <p class="footer-copyright">
-          <strong>&copy; 2026 IVY Architecture &amp; Construction Co. Ltd.</strong> &middot; Grade-1 General Contractor &middot; All Rights Reserved.
+          <strong>&copy; 2026 IVY Architecture &amp; Construction Co. Ltd.</strong> &middot; All Rights Reserved.
         </p>
-        <button id="footerBackToTop" class="footer-back-to-top-icon" type="button" aria-label="Back to top" title="Back to top">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 15l-6-6-6 6"/>
-          </svg>
-        </button>
+        <div class="footer-bottom-right">
+          <a href="{home_prefix}IVY-CONSTRUCTION-PORTFOLIO.pdf" download class="footer-pdf-link">Download Monograph PDF</a>
+          <button id="footerBackToTop" class="footer-back-to-top-icon" type="button" aria-label="Back to top" title="Back to top">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 15l-6-6-6 6"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </footer>"""
@@ -221,8 +224,8 @@ def render_mobile_drawer(home_prefix=""):
       <a href="{home_prefix}index.html#featured" class="mobile-nav-item">Featured</a>
       <a href="{home_prefix}index.html#portfolio" class="mobile-nav-item">Portfolio</a>
       <a href="{home_prefix}index.html#services" class="mobile-nav-item">Services</a>
-      <a href="{home_prefix}index.html#credentials" class="mobile-nav-item">Credentials</a>
-      <a href="{home_prefix}index.html#leadership" class="mobile-nav-item">Leadership</a>
+      <a href="{home_prefix}index.html#credentials" class="mobile-nav-item">Registration</a>
+      <a href="{home_prefix}index.html#leadership" class="mobile-nav-item">Teams</a>
       <a href="{home_prefix}index.html#contact" class="mobile-nav-item">Contact</a>
     </nav>
     <div class="mobile-nav-contact-footer">
@@ -230,7 +233,7 @@ def render_mobile_drawer(home_prefix=""):
         Monograph PDF
       </a>
       <a href="https://wa.me/251911234567" target="_blank" rel="noopener noreferrer" class="btn-editorial-whatsapp">
-        WhatsApp Bureau &rarr;
+        WhatsApp Studio &rarr;
       </a>
     </div>
   </div>
@@ -500,14 +503,14 @@ for i, p in enumerate(PROJECTS):
             </div>
 
             <div class="project-inquiry-box">
-              <h3 class="inquiry-title-serif">Commission Inquiries</h3>
-              <p class="inquiry-desc">Discuss technical specifications, structural engineering parameters, or turnkey contracting schedules directly with IVY partners.</p>
+              <h3 class="inquiry-title-serif">Project Inquiries</h3>
+              <p class="inquiry-desc">Reach our engineering and architecture team to discuss drawings, structural scope, or construction timelines.</p>
               <div class="inquiry-actions">
                 <a href="{whatsapp_url}" target="_blank" rel="noopener noreferrer" class="btn-editorial-whatsapp">
-                  WhatsApp Partner Bureau &rarr;
+                  WhatsApp Studio &rarr;
                 </a>
                 <a href="mailto:info@ivyconstruction.com?subject=Inquiry%20regarding%20{code}%20{title.replace(' ', '%20')}" class="btn-editorial-secondary">
-                  Executive Partner Email &rarr;
+                  Email Studio &rarr;
                 </a>
               </div>
             </div>
@@ -686,48 +689,48 @@ for idx, fp in enumerate(featured_projects):
 
         <div class="featured-cta-row">
           <a href="projects/{f_pid}.html" class="link-editorial-arrow">
-            View Project Documentation <span aria-hidden="true">&rarr;</span>
+            View Project <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
     </article>
     """
 
-# Dedicated 2-to-3-line card summaries for all 33 projects (complete sentences, ~130-165 chars, no CSS truncation)
+# Grounded, human-written 2-to-3-line card summaries for all 33 projects
 CARD_SUMMARIES = {
-    "ivy-01": "Refined urban residential apartments in Addis Ababa featuring sculpted balconies, generous natural light, and climate-responsive natural ventilation.",
-    "ivy-02": "Intimate luxury residential enclave combining secure entry, open-concept living suites, and expansive cantilevered terraces overlooking the city.",
-    "ivy-03": "Landmark twin G+10 commercial towers and luxury residences anchoring central Juba with retail gallerias, rooftop recreation, and subterranean parking.",
-    "ivy-04": "Dynamic multi-tier commercial complex under active construction in Juba, integrating corporate floorplates, retail boulevards, and dual-layer glazing.",
-    "ivy-05": "Iconic corporate headquarters on Bole Road incorporating high-performance curtain walls, deep structural caissons, and Grade-A commercial suites.",
-    "ivy-06": "Civic housing complex for the Hayat Association providing high-density residential apartments, communal green spaces, and integrated retail facilities.",
-    "ivy-07": "Official high-security residential quarter for the Ministry of Defense featuring fortified perimeter architecture and modular family layouts.",
-    "ivy-08": "Private estate for the Hagbes family blending classical proportions with modern construction standards, landscaped courts, and bespoke masonry.",
-    "ivy-09": "High-density commercial skyscraper in Erbil designed with energy-efficient sun shading, earthquake-resistant cores, and premium business suites.",
-    "ivy-10": "Mixed-use architectural landmark in Sarbet featuring dynamic cantilevered floorplates, ground-level retail arcades, and flexible office layouts.",
-    "ivy-11": "Major hospitality and commercial expansion adding luxury hotel suites, a panoramic rooftop lounge, and a multi-level atrium to the Kokeb complex.",
-    "ivy-12": "State-of-the-art commercial showroom with expansive column-free spans, heavy-duty display slabs, and integrated corporate client service offices.",
-    "ivy-13": "Academic and laboratory masterplan for Wachamo University incorporating biophilic courtyards, modular research spaces, and passive cooling shafts.",
-    "ivy-14": "Eco-engineered industrial processing facility with gravity-fed water channels, solar drying pavilions, and advanced parchment milling infrastructure.",
-    "ivy-15": "Emergency municipal services headquarters with rapid-dispatch apparatus bays, a four-story training drill tower, and resilient communications systems.",
-    "ivy-16": "Regional humanitarian operations hub featuring modular workspaces, solar micro-grid integration, and an emergency logistics coordination pavilion.",
-    "ivy-17": "Comprehensive logistics and parts distribution hub featuring heavy machinery showrooms, clear-span warehousing, and regional administrative offices.",
-    "ivy-18": "Rapid-deployment modular residential compound built with insulated sandwich panels, self-sufficient water purification, and executive field lodges.",
-    "ivy-19": "University agricultural research facility complete with specialized testing laboratories, automated irrigation hubs, and sustainable timber halls.",
-    "ivy-20": "Dedicated medical training campus featuring anatomy teaching suites, sterile research rooms, and tiered lecture halls for 800 medical students.",
-    "ivy-21": "Full-spectrum regional healthcare center featuring surgical operating theaters, emergency trauma wards, outpatient clinics, and solar back-up power.",
-    "ivy-22": "Exclusive hillside luxury villas overlooking Torhailoch Golf Club, with floor-to-ceiling panoramic glass, natural stone finishes, and infinity pools.",
-    "ivy-23": "Waterfront culinary and recreational pavilion elevated on volcanic basalt piers above Lake Hora, constructed with local timber and volcanic stone.",
-    "ivy-24": "Biophilic wellness and dining pavilion set within lush hospital grounds, incorporating cascading greenery, shaded pergolas, and healing gardens.",
-    "ivy-26": "Heavy industrial salt extraction and refining facility engineered for harsh Danakil desert conditions with high-grade anti-corrosive structural steel.",
-    "ivy-27": "High-security defense engineering and research complex set across 45 hectares in Bishoftu, featuring fortified labs and secure underground bunkers.",
-    "ivy-28": "Monumental civic landmark featuring an expansive congregational prayer hall, a ceremonial arch tower, and intricately detailed Islamic geometric stonework.",
-    "ivy-29": "Progressive educational campus designed around a bold V-shaped academic building featuring vibrant polychromatic solar louvers and sports grounds.",
-    "ivy-30": "Completed early childhood educational facility utilizing colorful architectural alphabet murals, secure outdoor playgrounds, and sunlit classrooms.",
-    "ivy-31": "Stately neoclassical private villa featuring double-height Corinthian columns, grand stone porticos, symmetrical wings, and refined interior moldings.",
-    "ivy-32": "Strategic transportation hub and highway motel complex featuring automated fuel canopies, traveler suites, and full-service dining facilities.",
-    "ivy-33": "Cliffside hospitality resort perched atop volcanic crags overlooking Lake Bishoftu, with cantilevered viewing decks, luxury chalets, and spa suites.",
-    "ivy-34": "Heritage hospitality development in historic Gondar celebrating traditional stone craft, timber balconies, and panoramic rooftop restaurant vistas."
+    "ivy-01": "Seven-story residential apartment building in Addis Ababa with deep shaded balconies, cross-ventilated floor plans, and underground parking.",
+    "ivy-02": "Private apartment residence combining gated street access, open living suites, and cantilevered upper terraces overlooking the neighborhood.",
+    "ivy-03": "Twin G+10 commercial and residential towers in central Juba sharing a two-story retail podium, courtyard cafes, and basement parking.",
+    "ivy-04": "Multi-story mixed-use office and retail building under construction in Juba, framed with reinforced concrete slabs and solar-control glazing.",
+    "ivy-05": "22-story corporate office building on Bole Road built with deep caisson foundations, unitized glass facades, and flexible commercial floor plates.",
+    "ivy-06": "Medium-rise cooperative apartment building for the Hayat Housing Association with ground-floor retail bays and landscaped shared courts.",
+    "ivy-07": "Residential housing compound for the Ministry of Defense organized around quiet courtyard greens, family apartments, and controlled perimeter gates.",
+    "ivy-08": "Private family villa for the Hagbes residence combining classic stone elevations, shaded courtyard verandas, and custom timber joinery.",
+    "ivy-09": "High-rise commercial tower in Erbil planned with vertical solar fins, reinforced seismic shear cores, and column-free office floors.",
+    "ivy-10": "Mid-rise mixed-use corner block in Sarbet pairing street-level shopfronts with upper-floor office suites and recessed balconies.",
+    "ivy-11": "26-story commercial and hotel extension to the Kokeb building featuring guest rooms, a top-floor dining hall, and a multi-story atrium.",
+    "ivy-12": "Wide-span heavy equipment showroom for Hagbes Pvt. Ltd. built with heavy-load floor slabs, high display bays, and adjoining office wings.",
+    "ivy-13": "University teaching and laboratory block for Wachamo University with shaded inner courtyards, seminar halls, and natural stack ventilation.",
+    "ivy-14": "Wet and dry coffee processing plant in Bensa engineered with gravity water channels, elevated drying tables, and covered hulling sheds.",
+    "ivy-15": "Municipal fire station headquarters in Juba equipped with multi-bay engine garages, dispatch offices, and a four-story hose and drill tower.",
+    "ivy-16": "Regional operations office for ADRA International built with modular workspaces, rooftop solar power arrays, and supply staging yards.",
+    "ivy-17": "Heavy machinery dealership and parts depot featuring structural steel clear-span workshops, service bays, and administrative offices.",
+    "ivy-18": "Modular field accommodation compound for GPOC built with insulated steel panels, water treatment plants, and executive staff quarters.",
+    "ivy-19": "Agricultural teaching and trial complex for Arsi University combining soil testing labs, greenhouses, and timber-truss lecture halls.",
+    "ivy-20": "Medical college campus in Gambella housing anatomy laboratories, clinical training rooms, and lecture halls for 800 students.",
+    "ivy-21": "Regional general hospital serving Juba with emergency trauma bays, operating theaters, outpatient clinics, and independent solar backup.",
+    "ivy-22": "Cluster of private hillside homes overlooking Torhailoch Golf Club with full-height sliding glass, natural stone walls, and terrace pools.",
+    "ivy-23": "Lakeside restaurant and terrace resting on basalt masonry piers above Lake Hora in Bishoftu, framed in local stone and timber.",
+    "ivy-24": "Timber-and-greenery cafe pavilion set inside the Assela Hospital grounds, providing shaded outdoor seating and garden walkways.",
+    "ivy-26": "Industrial salt processing plant in Afar built with corrosion-resistant coated steel trusses, bagging lines, and desert ventilation.",
+    "ivy-27": "45-hectare defense research and manufacturing compound in Bishoftu comprising heavy testing workshops and secure subterranean facilities.",
+    "ivy-28": "Large congregational mosque and arch complex in the Adwa region built around a central stone-clad arch tower and open prayer courtyard.",
+    "ivy-29": "Secondary school campus arranged around a V-shaped classroom building, shaded exterior louvers, and shared sports courts.",
+    "ivy-30": "Completed preschool and primary facility featuring painted courtyard walls, sunlit classrooms, and safe enclosed play areas.",
+    "ivy-31": "Three-story neoclassical town residence featuring front porch columns, arched steel-frame windows, and a shaded rooftop pergola.",
+    "ivy-32": "Roadside travel complex outside Arbaminch combining automated fuel bays, a traveler motel wing, and a highway restaurant.",
+    "ivy-33": "Boutique cliffside lodge perched above Lake Bishoftu with cantilevered viewing terraces, guest suites, and volcanic stone retaining walls.",
+    "ivy-34": "Gondar guesthouse and rooftop dining building drawing on local basalt masonry, carved timber balconies, and hillside views."
 }
 
 # Build Complete 4-Column Architectural Project Cards Grid (all 33 projects)
@@ -807,7 +810,7 @@ homepage_html = f"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IVY Architecture &amp; Construction &mdash; Integrated Practice &amp; Portfolio</title>
-  <meta name="description" content="IVY Architecture & Construction is a multidisciplinary practice combining architecture, engineering, project management, and construction. Delivering coordinated solutions across the built environment.">
+  <meta name="description" content="IVY Architecture & Construction combines architectural design, structural engineering, project management, and site construction across Ethiopia, South Sudan, and Iraq.">
   <link rel="canonical" href="{SITE_URL}/">
   <meta name="theme-color" content="#0a0a09">
 
@@ -815,14 +818,14 @@ homepage_html = f"""<!DOCTYPE html>
   <meta property="og:type" content="website">
   <meta property="og:url" content="{SITE_URL}/">
   <meta property="og:title" content="IVY Architecture &amp; Construction &mdash; Building a better environment.">
-  <meta property="og:description" content="Multidisciplinary architecture, structural engineering, and Grade-1 general contracting practice. 33 verified commissions across Ethiopia, South Sudan, and Iraq.">
+  <meta property="og:description" content="Architecture, structural engineering, and construction studio. 33 projects across Ethiopia, South Sudan, and Iraq.">
   <meta property="og:image" content="{SITE_URL}/images/projects/ivy-28/page_70_img1.jpeg">
   <meta property="og:site_name" content="IVY Architecture &amp; Construction">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="IVY Architecture &amp; Construction">
-  <meta name="twitter:description" content="Building a better environment. Integrated architectural practice, engineering, and Grade-1 general contracting.">
+  <meta name="twitter:description" content="Building a better environment. Architecture, structural engineering, and site construction.">
   <meta name="twitter:image" content="{SITE_URL}/images/projects/ivy-28/page_70_img1.jpeg">
 
   <!-- Google Fonts: Montserrat, Newsreader, JetBrains Mono -->
@@ -913,11 +916,11 @@ homepage_html = f"""<!DOCTYPE html>
 
       <div class="editorial-container hero-caption-block">
         <div class="hero-meta-strip">
-          <span>Addis Ababa &middot; Juba &middot; Erbil</span>
-          <span class="sep">&mdash;</span>
-          <span>Integrated Practice</span>
-          <span class="sep">&mdash;</span>
-          <span>Grade-1 General Contractor</span>
+          <span>Addis Ababa</span>
+          <span class="sep">&middot;</span>
+          <span>Juba</span>
+          <span class="sep">&middot;</span>
+          <span>Erbil</span>
         </div>
 
         <h1 class="hero-editorial-headline">
@@ -925,80 +928,80 @@ homepage_html = f"""<!DOCTYPE html>
         </h1>
 
         <p class="hero-editorial-lead">
-          IVY Architecture &amp; Construction is an integrated multidisciplinary practice combining architectural design, structural engineering, and Grade-1 general contracting. We deliver coordinated solutions across the built environment.
+          Architecture, structural engineering, and site construction under one studio roof&mdash;from early concept sketches in Addis Ababa to completed buildings across East Africa and Iraq.
         </p>
 
         <div class="hero-actions-row">
           <a href="#featured" class="btn-editorial-primary">
-            Featured Spreads
+            Selected Projects
           </a>
           <a href="#portfolio" class="btn-editorial-secondary">
-            Portfolio Grid
+            All Works (33)
           </a>
           <a href="https://wa.me/251911234567" target="_blank" rel="noopener noreferrer" class="btn-editorial-secondary">
-            WhatsApp Bureau &rarr;
+            WhatsApp Studio &rarr;
           </a>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         SHORT INTRO: HIGH-CONTRAST STATS LEDGER
+         SHORT INTRO: PRACTICE OVERVIEW & KEY FIGURES
          ======================================================================== -->
     <section id="intro" class="editorial-section intro-section">
       <div class="editorial-container">
         <div class="intro-content-grid">
           <div class="intro-left">
-            <span class="section-label">Practice Profile</span>
+            <span class="section-label">About IVY</span>
             <h2 class="intro-statement-serif">
-              An integrated practice eliminating friction between architectural conception and site assembly.
+              Architects and site engineers working from the same drawing table.
             </h2>
           </div>
           <div class="intro-right">
             <div class="prose-editorial">
               <p>
-                Enduring architecture requires seamless coordination between architectural design and structural execution. Founded in Addis Ababa with regional operations in Juba and Erbil, IVY unites architects, civil engineers, project managers, and logistics specialists into a single accountable practice.
+                Good buildings depend on tight coordination between design drawings and what happens on site. Founded in Addis Ababa with regional offices in Juba and Erbil, IVY brings architects, structural engineers, site superintendents, and procurement staff together in one practice.
               </p>
               <p>
-                By supervising both schematic engineering and physical ground delivery, we ensure that complex geometry, seismic structural frames, and bespoke interior details are realized on schedule, within defined budgets, and to international standards.
+                Because our studio follows each project from schematic drawings through steelwork and concrete pours, structural frames, daylighting, and interior details stay practical, on budget, and true to the original design.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Factual Practice Ledger -->
+        <!-- Factual Studio Figures -->
         <div class="editorial-stat-ledger">
           <div class="stat-ledger-item">
             <span class="stat-figure" data-count-target="33" data-count-pad="0">33</span>
-            <span class="stat-caption">Commissions Completed &amp; Under Design</span>
+            <span class="stat-caption">Built &amp; Ongoing Commissions</span>
           </div>
           <div class="stat-ledger-item">
             <span class="stat-figure" data-count-target="500" data-count-suffix="k+">500k+</span>
-            <span class="stat-caption">Square Meters Documented &amp; Built</span>
+            <span class="stat-caption">Square Meters Designed &amp; Built</span>
           </div>
           <div class="stat-ledger-item">
             <span class="stat-figure" data-count-target="3" data-count-pad="2">03</span>
-            <span class="stat-caption">Operating Regions: Ethiopia, South Sudan, Iraq</span>
+            <span class="stat-caption">Regional Offices: Ethiopia, South Sudan, Iraq</span>
           </div>
           <div class="stat-ledger-item">
-            <span class="stat-figure">Grade 1</span>
-            <span class="stat-caption">General Contractor License (Unlimited Scale)</span>
+            <span class="stat-figure" data-count-target="12" data-count-suffix="+">12+</span>
+            <span class="stat-caption">Years Delivering Commercial, Civic &amp; Residential Work</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         6 FEATURED PROJECTS: FULL-BLEED EDITORIAL SPREADS
+         6 FEATURED PROJECTS
          ======================================================================== -->
     <section id="featured" class="editorial-section featured-section">
       <div class="editorial-container">
         <div class="section-heading-bar">
           <div>
             <span class="section-label">Selected Works</span>
-            <h2 class="section-title-serif">Featured Architectural Commissions</h2>
+            <h2 class="section-title-serif">Featured Commissions</h2>
           </div>
-          <a href="#portfolio" class="section-action-link">Explore Portfolio Grid (33) &rarr;</a>
+          <a href="#portfolio" class="section-action-link">View All 33 Projects &rarr;</a>
         </div>
 
         <div class="featured-spreads-container">
@@ -1008,17 +1011,17 @@ homepage_html = f"""<!DOCTYPE html>
     </section>
 
     <!-- ========================================================================
-         HYBRID PROJECT CARD GRID WITH GLOW SHADOW & LIVE SEARCH
+         PORTFOLIO GRID & FILTERS
          ======================================================================== -->
     <section id="portfolio" class="editorial-section portfolio-section">
       <div class="editorial-container">
         <div class="section-heading-bar">
           <div>
-            <span class="section-label">Architectural Portfolio</span>
-            <h2 class="section-title-serif">Selected Works &amp; Typologies</h2>
-            <p class="section-subtext">Explore thirty-three verified commissions across residential, commercial high-rise, institutional, and industrial sectors.</p>
+            <span class="section-label">Project Archive</span>
+            <h2 class="section-title-serif">Portfolio &amp; Typologies</h2>
+            <p class="section-subtext">Browse thirty-three residential, commercial, institutional, hospitality, and industrial projects across Ethiopia, South Sudan, and Iraq.</p>
           </div>
-          <span class="portfolio-verified-count">33 Verified Commissions</span>
+          <span class="portfolio-verified-count">33 Projects</span>
         </div>
 
         <!-- Category Filter Tabs Bar (Horizontal Swipe on Mobile & Tablet) -->
@@ -1085,14 +1088,14 @@ homepage_html = f"""<!DOCTYPE html>
     </section>
 
     <!-- ========================================================================
-         SERVICES: 6 PILLARS TEXT LIST WITH EXPANDED SCOPE
+         SERVICES: 6 CORE STUDIO DISCIPLINES
          ======================================================================== -->
     <section id="services" class="editorial-section services-section">
       <div class="editorial-container">
         <div class="section-heading-bar">
           <div>
-            <span class="section-label">Disciplines</span>
-            <h2 class="section-title-serif">Integrated Practice Capabilities</h2>
+            <span class="section-label">Services</span>
+            <h2 class="section-title-serif">What Our Practice Does</h2>
           </div>
         </div>
 
@@ -1100,9 +1103,9 @@ homepage_html = f"""<!DOCTYPE html>
           <li class="service-list-item">
             <div class="service-num">01</div>
             <div class="service-body">
-              <h3 class="service-name-serif">Architectural Design &amp; Masterplanning</h3>
+              <h3 class="service-name-serif">Architecture &amp; Masterplanning</h3>
               <p class="service-detail">
-                Regional masterplanning, high-rise commercial architecture, civic institutions, and luxury residential developments. We synthesize solar orientation, natural ventilation, and material longevity into enduring architectural forms.
+                Site masterplans, mid- and high-rise commercial buildings, schools, hospitals, and private residences shaped around local climate, solar shading, natural airflow, and durable stone or concrete finishes.
               </p>
             </div>
           </li>
@@ -1112,7 +1115,7 @@ homepage_html = f"""<!DOCTYPE html>
             <div class="service-body">
               <h3 class="service-name-serif">Structural &amp; Civil Engineering</h3>
               <p class="service-detail">
-                Seismic-resistant reinforced concrete frames, post-tensioned floor systems, deep foundation design in complex soils, and computational finite-element load modeling for multi-story buildings and industrial spans.
+                Reinforced concrete seismic frames, post-tensioned slabs, deep pile and caisson foundations in challenging soils, and long-span steel roof structures for warehouses and public halls.
               </p>
             </div>
           </li>
@@ -1120,9 +1123,9 @@ homepage_html = f"""<!DOCTYPE html>
           <li class="service-list-item">
             <div class="service-num">03</div>
             <div class="service-body">
-              <h3 class="service-name-serif">Mechanical, Electrical &amp; Plumbing (MEP)</h3>
+              <h3 class="service-name-serif">Building Services (MEP)</h3>
               <p class="service-detail">
-                Passive building physics, high-efficiency VRF climate control, centralized electrical distribution, emergency backup power infrastructure, clean water filtration, and certified building fire suppression systems.
+                VRF mechanical cooling, electrical distribution, standby generator plants, borehole water filtration, and fire suppression networks coordinated directly inside the structural model.
               </p>
             </div>
           </li>
@@ -1130,9 +1133,9 @@ homepage_html = f"""<!DOCTYPE html>
           <li class="service-list-item">
             <div class="service-num">04</div>
             <div class="service-body">
-              <h3 class="service-name-serif">General Contracting &amp; Turnkey Construction</h3>
+              <h3 class="service-name-serif">Turnkey Construction &amp; Site Management</h3>
               <p class="service-detail">
-                Certified Grade-1 General Contractor execution: on-site automated concrete batching, modular prefabrication deployment, continuous QA/QC materials testing, and occupational site safety superintendence.
+                Full on-site building delivery including batching plant control, structural steel erection, modular panel installation, routine materials lab testing, and daily site safety supervision.
               </p>
             </div>
           </li>
@@ -1140,9 +1143,9 @@ homepage_html = f"""<!DOCTYPE html>
           <li class="service-list-item">
             <div class="service-num">05</div>
             <div class="service-body">
-              <h3 class="service-name-serif">Interior Architecture &amp; FF&amp;E Procurement</h3>
+              <h3 class="service-name-serif">Interior Design &amp; Fit-Out</h3>
               <p class="service-detail">
-                Executive boardroom architecture, acoustic wall and ceiling engineering, specialized healthcare hygienic finishes, architectural millwork, and international FF&amp;E procurement.
+                Office interiors, acoustic wall and ceiling paneling, clinical hospital rooms, custom timber millwork, and full furniture, lighting, and equipment specification.
               </p>
             </div>
           </li>
@@ -1150,9 +1153,9 @@ homepage_html = f"""<!DOCTYPE html>
           <li class="service-list-item">
             <div class="service-num">06</div>
             <div class="service-body">
-              <h3 class="service-name-serif">Cross-Border Material Trading &amp; Heavy Equipment Logistics</h3>
+              <h3 class="service-name-serif">Material Supply &amp; Cross-Border Logistics</h3>
               <p class="service-detail">
-                Direct international supply chain channels supplying certified structural steel, architectural curtain wall glazing systems, finishing marble, and specialized civil engineering machinery across East Africa and the Middle East.
+                Direct sourcing and customs freight for structural steel sections, curtain-wall glass assemblies, natural finishing stone, and construction machinery across East Africa and Iraq.
               </p>
             </div>
           </li>
@@ -1161,39 +1164,39 @@ homepage_html = f"""<!DOCTYPE html>
     </section>
 
     <!-- ========================================================================
-         CREDENTIALS: VERIFIED INSTITUTIONAL STANDARDS
+         REGISTRATION & QUALITY STANDARDS
          ======================================================================== -->
     <section id="credentials" class="editorial-section credentials-section">
       <div class="editorial-container">
         <div class="section-heading-bar">
           <div>
-            <span class="section-label">Certifications</span>
-            <h2 class="section-title-serif">Institutional Credentials &amp; Standards</h2>
+            <span class="section-label">Registration &amp; Standards</span>
+            <h2 class="section-title-serif">Licensing &amp; Quality Assurance</h2>
           </div>
         </div>
 
         <div class="credentials-ledger">
           <div class="credential-entry">
-            <h3 class="credential-name">Grade-1 General Contractor</h3>
-            <p class="credential-auth">Federal Ministry of Urban Development &amp; Infrastructure</p>
+            <h3 class="credential-name">Licensed Building &amp; Civil Contractor</h3>
+            <p class="credential-auth">Ministry of Urban Development &amp; Infrastructure</p>
             <p class="credential-desc">
-              Officially registered and certified as a Grade-1 General Contractor with unlimited statutory scope for high-rise commercial structures, civic masterplans, and heavy infrastructure works.
+              Authorized for design-build and general construction across multi-story commercial towers, university campuses, hospitals, industrial plants, and civil infrastructure works.
             </p>
           </div>
 
           <div class="credential-entry">
-            <h3 class="credential-name">ISO 9001:2015 Quality System</h3>
-            <p class="credential-auth">Audited International Quality Standard</p>
+            <h3 class="credential-name">ISO 9001:2015 Quality Management</h3>
+            <p class="credential-auth">Audited Quality Assurance System</p>
             <p class="credential-desc">
-              Certified quality management framework governing preliminary geotechnical bore testing, concrete compressive break verification, ultrasonic structural weld testing, and occupational site safety.
+              Standardized site procedures covering geotechnical soil boring, concrete compressive cube break verification, ultrasonic weld testing, and occupational safety inspections.
             </p>
           </div>
 
           <div class="credential-entry">
-            <h3 class="credential-name">Cross-Border Trading License</h3>
-            <p class="credential-auth">International Procurement Network</p>
+            <h3 class="credential-name">Import &amp; Material Supply License</h3>
+            <p class="credential-auth">Regional Procurement Network</p>
             <p class="credential-desc">
-              Authorized heavy equipment importation and material trading licensing supporting certified structural steel, specialized unitized curtain walls, and MEP plant logistics across Ethiopia, South Sudan, and Iraq.
+              Registered cross-border import licensing for structural steel, curtain-wall glazing systems, mechanical plant equipment, and finishing materials delivered to Addis Ababa, Juba, and Erbil.
             </p>
           </div>
         </div>
@@ -1201,47 +1204,47 @@ homepage_html = f"""<!DOCTYPE html>
     </section>
 
     <!-- ========================================================================
-         LEADERSHIP: MULTIDISCIPLINARY DIRECTORS
+         STUDIO TEAMS & DIRECTION
          ======================================================================== -->
     <section id="leadership" class="editorial-section leadership-section">
       <div class="editorial-container">
         <div class="section-heading-bar">
           <div>
-            <span class="section-label">Leadership</span>
-            <h2 class="section-title-serif">Practice Leadership &amp; Direction</h2>
+            <span class="section-label">Our People</span>
+            <h2 class="section-title-serif">Studio Teams &amp; Direction</h2>
           </div>
         </div>
 
         <div class="leadership-text-grid">
           <div class="leader-text-block">
-            <h3 class="leader-role">Architectural Conception &amp; Design</h3>
-            <p class="leader-title">Principal Design Partners</p>
+            <h3 class="leader-role">Architectural Design</h3>
+            <p class="leader-title">Design Partners &amp; Senior Architects</p>
             <p class="leader-bio">
-              Directs context-responsive form, climatic passive solar strategies, space planning, and urban masterplanning. Leads architectural design review for civic institutions and commercial towers.
+              Leads massing studies, daylight and climate analysis, spatial programming, and detail drawings from early concept through construction issue.
             </p>
           </div>
 
           <div class="leader-text-block">
-            <h3 class="leader-role">Civil &amp; Structural Engineering</h3>
-            <p class="leader-title">Chief Structural Engineers</p>
+            <h3 class="leader-role">Structural &amp; Civil Engineering</h3>
+            <p class="leader-title">Structural Engineering Team</p>
             <p class="leader-bio">
-              Oversees finite-element computational analysis, deep foundation engineering in unstable soils, post-tensioned floor systems, and seismic-resistant reinforced concrete frames.
+              Handles load modeling, deep foundation design in expansive soils, post-tensioned slabs, and seismic-resistant concrete and steel frames.
             </p>
           </div>
 
           <div class="leader-text-block">
-            <h3 class="leader-role">Construction Operations &amp; QA/QC</h3>
-            <p class="leader-title">Site Superintendence Directors</p>
+            <h3 class="leader-role">Construction &amp; Site Supervision</h3>
+            <p class="leader-title">Site Superintendents &amp; QA/QC Leads</p>
             <p class="leader-bio">
-              Certified Grade-1 construction superintendents managing on-site concrete batching, rebar placement verification, occupational health and safety compliance, and construction schedule milestones.
+              Manages daily site operations, rebar checks, concrete pours, schedule coordination, and safety compliance across active construction sites.
             </p>
           </div>
 
           <div class="leader-text-block">
-            <h3 class="leader-role">Supply Chain &amp; Procurement</h3>
-            <p class="leader-title">International Logistics Directors</p>
+            <h3 class="leader-role">Procurement &amp; Supply Chain</h3>
+            <p class="leader-title">Logistics &amp; Material Coordinators</p>
             <p class="leader-bio">
-              Manages cross-border freight forwarding, customs clearance, and procurement of certified structural steel, unitized curtain wall glazing, and specialized MEP plant machinery.
+              Oversees international supplier sourcing, freight forwarding, customs clearance, and timely delivery of structural steel, glazing, and plant equipment.
             </p>
           </div>
         </div>

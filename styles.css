@@ -381,7 +381,7 @@ button {
 .theme-toggle:hover {
   color: #FFFFFF;
   border-color: var(--accent-muted);
-  box-shadow: 0 0 16px rgba(212, 155, 85, 0.35);
+  background: rgba(255, 255, 255, 0.05);
   transform: translateY(-1px);
 }
 
@@ -461,7 +461,6 @@ button {
 .nav-contact-btn:hover {
   background-color: transparent;
   color: var(--accent-muted);
-  box-shadow: 0 0 16px rgba(212, 155, 85, 0.4);
   transform: translateY(-1px);
 }
 [data-theme="light"] .nav-contact-btn {
@@ -893,7 +892,8 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(22px) brightness(0.32) saturate(1.25);
+  filter: blur(24px) brightness(0.18) saturate(0.35);
+  opacity: 0.72;
   transform: scale(1.18);
   pointer-events: none;
   z-index: 1;
@@ -1245,9 +1245,9 @@ button {
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(212, 155, 85, 0.3);
-  border-color: var(--accent-muted);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  border-color: rgba(212, 155, 85, 0.65);
   background: var(--bg-elevated);
 }
 
@@ -2043,15 +2043,14 @@ button {
 .footer-whatsapp-pill:hover {
   color: #0a0a09 !important;
   background-color: var(--accent-muted);
-  transform: translateX(3px);
-  box-shadow: 0 0 16px rgba(212, 155, 85, 0.4);
+  transform: translateY(-1px);
 }
 
-/* Main Architectural 4-Column Grid */
+/* Main Structured 4-Column Practice Footer Grid */
 .footer-main-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(2rem, 3.5vw, 4.5rem);
+  grid-template-columns: 1.15fr 1.15fr 1.15fr 0.85fr;
+  gap: clamp(2rem, 3.2vw, 4rem);
   padding-bottom: clamp(2.5rem, 4vh, 4rem);
   border-bottom: 1px solid var(--rule-subtle);
 }
@@ -2196,10 +2195,32 @@ button {
   font-weight: 700;
 }
 
+.footer-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-pdf-link {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-color);
+  padding-bottom: 0.15rem;
+  transition: color var(--transition-subtle), border-color var(--transition-subtle);
+}
+
+.footer-pdf-link:hover {
+  color: var(--accent-muted);
+  border-color: var(--accent-muted);
+}
+
 /* The Icon-Only Back to Top Button */
 .footer-back-to-top-icon {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--bg-surface);
   border: 1px solid var(--rule-color);
@@ -2216,7 +2237,6 @@ button {
   border-color: var(--accent-muted);
   color: var(--accent-muted);
   background: var(--bg-elevated);
-  box-shadow: 0 0 18px rgba(212, 155, 85, 0.4);
   transform: translateY(-2px);
 }
 
@@ -3029,7 +3049,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(28px) brightness(0.24) saturate(1.2);
+  filter: blur(28px) brightness(0.15) saturate(0.35);
   transform: scale(1.15);
   pointer-events: none;
 }

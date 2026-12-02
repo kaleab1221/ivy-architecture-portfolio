@@ -39,7 +39,7 @@
     "id": "ivy-02",
     "code": "ADD-02",
     "title": "Asnakech Luxury Residence & Apartments",
-    "subtitle": "Bespoke Multi-Level Living & Sky Terrace",
+    "subtitle": "Multi-Level Residence & Sky Terrace",
     "typology": "Residential",
     "category": "residential",
     "location": "Addis Ababa / Asnakech, Ethiopia",
@@ -56,7 +56,7 @@
       "Panoramic glass facade systems",
       "Rooftop timber pergola sky lounge",
       "Open-concept salon & dining salon",
-      "Master suite with bespoke wardrobe system"
+      "Main suite with custom fitted cabinetry"
     ],
     "images": [
       "images/projects/ivy-02/page_06_img1.jpeg",
@@ -87,7 +87,7 @@
     "client": "South Sudan Urban Development Corp",
     "scale": "Twin G+10 Towers / 48,000 m²",
     "scope": "Masterplanning, Architectural Design, Interior Mall Design",
-    "description": "A landmark civic and commercial destination in the heart of Juba. The complex features two 10-story high-rise towers for luxury residences and corporate penthouses flanking a four-story central skylight atrium shopping galleria with escalators, retail boutiques, dining concourses, and palm-lined pedestrian boulevards.",
+    "description": "A mixed-use commercial and residential development in central Juba. The complex features two 10-story high-rise towers for luxury residences and corporate penthouses flanking a four-story central skylight atrium shopping galleria with escalators, retail boutiques, dining concourses, and palm-lined pedestrian boulevards.",
     "keyFeatures": [
       "Twin high-rise towers with panoramic balconies",
       "Multi-tiered glass atrium shopping galleria",
@@ -194,7 +194,7 @@
     "client": "Hayat Housing Association",
     "scale": "G+5 Floors / 3,800 m²",
     "scope": "Architectural Design & Cost Engineering",
-    "description": "Designed for the vibrant Hayat neighborhood, this project fuses middle-density family housing with an active ground-floor commercial galleria including supermarket, specialty coffee house, and secure residential lobby with outdoor piazza seating.",
+    "description": "Built for the Hayat neighborhood, this block pairs mid-density family apartments with an active ground-floor commercial galleria including supermarket, specialty coffee house, and secure residential lobby with outdoor piazza seating.",
     "keyFeatures": [
       "Ground floor market & coffee shop arcade",
       "Family-oriented multi-bedroom apartments",
@@ -299,7 +299,7 @@
     "keyFeatures": [
       "Vertical hanging gardens & recessed balconies",
       "Louvered double-height commercial podium",
-      "Iconic illuminated crown and branding",
+      "Illuminated rooftop signage and crown fascia",
       "High thermal mass cladding for desert climate"
     ],
     "images": [
@@ -316,7 +316,7 @@
   {
     "id": "ivy-10",
     "code": "ADD-07",
-    "title": "Sarbet Mixed-Use Landmark Tower",
+    "title": "Sarbet Mixed-Use Tower",
     "subtitle": "Commercial Retail Podium & High-Rise Apartments",
     "typology": "Mixed-Use & Commercial",
     "category": "mixed-use",
@@ -362,13 +362,13 @@
     "year": "2025",
     "client": "Kokeb Enterprises",
     "scale": "26 Stories / 36,000 m²",
-    "scope": "High-Rise Architecture & Bespoke Interior Design",
+    "scope": "High-Rise Architecture & Interior Fit-Out",
     "description": "An ambitious expansion of the landmark Kokeb complex, adding a soaring 26-story mixed-use tower. The project includes world-class interior architecture for a flagship fine-dining restaurant featuring parametric acoustic wall panels, integrated warm linear LED lighting, and outdoor pergola terraces.",
     "keyFeatures": [
       "Slender high-rise profile with distinctive vertical finning",
       "Parametric slatted timber restaurant interior",
       "Ambient integrated cove & linear illumination",
-      "Bespoke hospitality seating & private dining suites"
+      "Custom restaurant seating and private dining rooms"
     ],
     "images": [
       "images/projects/ivy-11/page_27_img1.jpeg",
@@ -658,7 +658,7 @@
     "client": "Arsi University / Ministry of Education",
     "scale": "80 Hectares / 65,000 m² Built",
     "scope": "Campus Masterplan, Infrastructure & Building Design",
-    "description": "A transformative campus masterplan spanning 80 hectares in Assela. The comprehensive scheme unifies academic lecture theaters, agronomy laboratories, faculty offices, student dormitories, experimental farms, and central civic plazas into a cohesive pedestrian-oriented university town.",
+    "description": "An 80-hectare university campus masterplan in Assela. The comprehensive scheme unifies academic lecture theaters, agronomy laboratories, faculty offices, student dormitories, experimental farms, and central civic plazas into a cohesive pedestrian-oriented university town.",
     "keyFeatures": [
       "Hierarchical pedestrian campus street network",
       "Experimental agronomy test fields",
@@ -692,7 +692,7 @@
     "client": "Gambella University",
     "scale": "100 Hectares / Olympic Arena & Campus",
     "scope": "Full Campus Masterplan & Architectural Engineering",
-    "description": "A premier regional higher-education medical hub in Gambella. Featuring state-of-the-art medical classrooms, teaching clinics, a regulation Olympic track and field athletic stadium with spectator grandstands, student housing villages, and tropical shaded canopy walkways.",
+    "description": "A regional medical training campus in Gambella equipped with medical classrooms, teaching clinics, a regulation Olympic track and field athletic stadium with spectator grandstands, student housing villages, and tropical shaded canopy walkways.",
     "keyFeatures": [
       "Olympic standard athletics stadium & grandstand",
       "Specialized health science clinical wings",
@@ -766,7 +766,7 @@
     "keyFeatures": [
       "Direct fairway golf course orientation",
       "Outdoor alfresco dining pavilion & sun terrace",
-      "Master suite with bespoke walk-in dressing lounge",
+      "Main bedroom suite with custom walk-in closet",
       "Multi-layered warm exterior perimeter lighting"
     ],
     "images": [
@@ -797,7 +797,7 @@
     "client": "Hospitality Ventures",
     "scale": "Restaurant & Grounds / 4,500 m²",
     "scope": "Architectural Concept, Landscape Architecture",
-    "description": "Cascading down the volcanic caldera slopes of scenic Lake Hora in Bishoftu. The multi-tiered restaurant features expansive umbrella-shaded dining decks, an open-air amphitheater garden with sculptural seating benches, and vehicular parking seamlessly woven into dense tropical landscaping.",
+    "description": "Stepped along the crater rim overlooking Lake Hora in Bishoftu. The multi-tiered restaurant features expansive umbrella-shaded dining decks, an open-air amphitheater garden with sculptural seating benches, and vehicular parking seamlessly woven into dense tropical landscaping.",
     "keyFeatures": [
       "Multi-tiered cantilevered open-air dining decks",
       "Panoramic 180° crater lake vistas",
@@ -938,7 +938,7 @@
     "scope": "Masterplanning, Monumental Architecture & Engineering",
     "description": "An epochal cultural and architectural landmark for the African continent, situated near the African Union Headquarters in Addis Ababa. The project unites an awe-inspiring 45-story Arch Skyscraper featuring a soaring central Islamic arch void lined with intricate golden geometric mashrabiya filigree, alongside a grand congregational mosque with four towering 75-meter minarets, cultural conference center, and sweeping civic prayer plazas.",
     "keyFeatures": [
-      "Iconic 45-story Arch Skyscraper with monumental arch void",
+      "45-story central arch tower with open civic court",
       "Intricate gold mashrabiya geometric latticework",
       "Grand congregational mosque with four 75m minarets",
       "Continental civic plaza accommodating 25,000 worshippers"
@@ -972,9 +972,9 @@
     "client": "Bethelem Educational Foundation",
     "scale": "KG to Preparatory Campus / 22,000 m²",
     "scope": "Masterplan, Architecture & Athletic Facility Engineering",
-    "description": "A progressive educational campus designed around a bold V-shaped academic building featuring vibrant polychromatic solar louvers. The grounds incorporate an Olympic running track, soccer pitch, tennis and basketball courts, early learning daycare facilities, and landscaped study courtyards.",
+    "description": "An educational campus arranged around a V-shaped classroom wing featuring vibrant polychromatic solar louvers. The grounds incorporate an Olympic running track, soccer pitch, tennis and basketball courts, early learning daycare facilities, and landscaped study courtyards.",
     "keyFeatures": [
-      "Iconic V-shaped academic wing with rainbow louvers",
+      "V-shaped academic wing with colored sun louvers",
       "Full regulation running track & soccer stadium",
       "Dedicated kindergarten through preparatory zones",
       "Internal tree-canopied play and assembly courtyards"
@@ -1144,7 +1144,7 @@
     "scope": "Architectural Design, Structural & Facade Engineering",
     "description": "Located at a prominent three-way boulevard intersection in the historic imperial city of Gondar. The 10-story hotel features an aerodynamic curvilinear corner facade, rhythmic vertical solar shading louvers, ground floor retail, and a top-floor sky lounge commanding views across the city.",
     "keyFeatures": [
-      "Curvilinear corner landmark facade",
+      "Curved corner street facade",
       "Passive solar vertical brise-soleil louvers",
       "Ground-level street-activated retail arcade",
       "Rooftop panoramic sky restaurant"
