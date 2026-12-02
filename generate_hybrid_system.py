@@ -907,35 +907,100 @@ homepage_html = f"""<!DOCTYPE html>
          HERO SECTION: HIGH CONTRAST ARCHITECTURAL COMPOSITION
          ======================================================================== -->
     <section id="hero" class="editorial-hero">
-      <div class="hero-image-wrap">
-        {picture_tag("images/projects/ivy-28/page_70_img1.jpeg", "King Nejashi Islamic Center & Monumental Arch Tower by IVY Architecture", "hero-cover-picture", is_lazy=False)}
+      <div class="hero-image-wrap" id="heroImageWrap">
+        <div class="hero-slides-stage" id="heroSlidesStage">
+          <div class="hero-slide is-active" data-slide="0">
+            {picture_tag("images/projects/ivy-28/page_70_img1.jpeg", "King Nejashi Islamic Center & Monumental Arch Tower by IVY Architecture", "hero-cover-picture", is_lazy=False, fetch_high=True)}
+          </div>
+          <div class="hero-slide" data-slide="1">
+            {picture_tag("images/projects/ivy-03/page_08_img1.jpeg", "Juba Mall & Luxury Apartments by IVY Architecture", "hero-cover-picture", is_lazy=False)}
+          </div>
+          <div class="hero-slide" data-slide="2">
+            {picture_tag("images/projects/ivy-20/page_51_img1.jpeg", "Gambella University College of Health Compound by IVY Architecture", "hero-cover-picture", is_lazy=False)}
+          </div>
+          <div class="hero-slide" data-slide="3">
+            {picture_tag("images/projects/ivy-27/page_68_img1.jpeg", "Gafat Armament Engineering Defense Complex by IVY Architecture", "hero-cover-picture", is_lazy=False)}
+          </div>
+        </div>
+        <div class="hero-drafting-grid" aria-hidden="true"></div>
         <div class="hero-tint-overlay"></div>
       </div>
 
       <div class="editorial-container hero-caption-block">
-        <div class="hero-meta-strip">
-          <span>Addis Ababa</span>
-          <span class="sep">&middot;</span>
-          <span>Juba</span>
-          <span class="sep">&middot;</span>
-          <span>Erbil</span>
+        <div class="hero-copy-stack">
+          <div class="hero-meta-strip hero-reveal-item" style="--hero-delay: 0ms;">
+            <span>Addis Ababa</span>
+            <span class="sep">&middot;</span>
+            <span>Juba</span>
+            <span class="sep">&middot;</span>
+            <span>Erbil</span>
+          </div>
+
+          <h1 class="hero-editorial-headline hero-reveal-item" style="--hero-delay: 90ms;">
+            Building a better environment.
+          </h1>
+
+          <p class="hero-editorial-lead hero-reveal-item" style="--hero-delay: 180ms;">
+            Architecture, structural engineering, and site construction under one studio roof&mdash;from early concept sketches in Addis Ababa to completed buildings across East Africa and Iraq.
+          </p>
+
+          <div class="hero-actions-row hero-reveal-item" style="--hero-delay: 260ms;">
+            <a href="#featured" class="btn-editorial-primary">
+              Selected Projects
+            </a>
+            <a href="https://wa.me/251911234567" target="_blank" rel="noopener noreferrer" class="btn-editorial-secondary">
+              WhatsApp Studio &rarr;
+            </a>
+          </div>
         </div>
 
-        <h1 class="hero-editorial-headline">
-          Building a better environment.
-        </h1>
+        <div class="hero-plate-dock hero-reveal-item" id="heroPlateDock" style="--hero-delay: 340ms;" aria-label="Featured Architecture Showcase">
+          <div class="hero-plate-readout">
+            <div class="hero-plate-caption">
+              <span class="plate-status-dot" aria-hidden="true"></span>
+              <span class="plate-readout-code" id="heroPlateCode">ADD-12</span>
+              <span class="plate-readout-sep" aria-hidden="true">/</span>
+              <span class="plate-readout-title" id="heroPlateTitle">King Nejashi Islamic Center &amp; Monumental Arch</span>
+            </div>
+            <a href="projects/ivy-28.html" id="heroPlateDossierLink" class="hero-plate-dossier-link">
+              View Dossier &rarr;
+            </a>
+          </div>
 
-        <p class="hero-editorial-lead">
-          Architecture, structural engineering, and site construction under one studio roof&mdash;from early concept sketches in Addis Ababa to completed buildings across East Africa and Iraq.
-        </p>
-
-        <div class="hero-actions-row">
-          <a href="#featured" class="btn-editorial-primary">
-            Selected Projects
-          </a>
-          <a href="https://wa.me/251911234567" target="_blank" rel="noopener noreferrer" class="btn-editorial-secondary">
-            WhatsApp Studio &rarr;
-          </a>
+          <div class="hero-plate-tabs" role="tablist" aria-label="Switch Hero Project Plate">
+            <button type="button" class="hero-plate-tab is-active" data-hero-slide="0" data-code="ADD-12" data-full-title="King Nejashi Islamic Center &amp; Monumental Arch" data-href="projects/ivy-28.html" role="tab" aria-selected="true">
+              <span class="plate-tab-progress" aria-hidden="true"></span>
+              <span class="plate-tab-num">01</span>
+              <span class="plate-tab-meta">
+                <span class="plate-tab-name">King Nejashi Center</span>
+                <span class="plate-tab-city">Addis Ababa &middot; Civic</span>
+              </span>
+            </button>
+            <button type="button" class="hero-plate-tab" data-hero-slide="1" data-code="JUB-01" data-full-title="Juba Mall &amp; Luxury Apartments" data-href="projects/ivy-03.html" role="tab" aria-selected="false">
+              <span class="plate-tab-progress" aria-hidden="true"></span>
+              <span class="plate-tab-num">02</span>
+              <span class="plate-tab-meta">
+                <span class="plate-tab-name">Juba Mall &amp; Towers</span>
+                <span class="plate-tab-city">Juba &middot; Mixed-Use</span>
+              </span>
+            </button>
+            <button type="button" class="hero-plate-tab" data-hero-slide="2" data-code="GAM-01" data-full-title="Gambella University College of Health Compound" data-href="projects/ivy-20.html" role="tab" aria-selected="false">
+              <span class="plate-tab-progress" aria-hidden="true"></span>
+              <span class="plate-tab-num">03</span>
+              <span class="plate-tab-meta">
+                <span class="plate-tab-name">Gambella Campus</span>
+                <span class="plate-tab-city">Gambella &middot; Education</span>
+              </span>
+            </button>
+            <button type="button" class="hero-plate-tab" data-hero-slide="3" data-code="BIS-02" data-full-title="Gafat Engineering &amp; Industrial Complex" data-href="projects/ivy-27.html" role="tab" aria-selected="false">
+              <span class="plate-tab-progress" aria-hidden="true"></span>
+              <span class="plate-tab-num">04</span>
+              <span class="plate-tab-meta">
+                <span class="plate-tab-name">Gafat Complex</span>
+                <span class="plate-tab-city">Bishoftu &middot; Industrial</span>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
