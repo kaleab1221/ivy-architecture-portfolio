@@ -52,9 +52,14 @@ def get_webp_path(jpeg_path):
     base, _ = os.path.splitext(jpeg_path)
     return base + ".webp"
 
-def picture_tag(img_src, alt_text, css_class="", is_lazy=True, prefix=""):
+def picture_tag(img_src, alt_text, css_class="", is_lazy=True, prefix="", fetch_high=False):
     webp_src = get_webp_path(img_src)
-    lazy_attr = 'loading="lazy" decoding="async"' if is_lazy else 'loading="eager" fetchpriority="high"'
+    if is_lazy:
+        lazy_attr = 'loading="lazy" decoding="async"'
+    elif fetch_high:
+        lazy_attr = 'loading="eager" fetchpriority="high"'
+    else:
+        lazy_attr = 'loading="eager" decoding="async"'
     p_img = f"{prefix}{img_src}"
     p_webp = f"{prefix}{webp_src}"
     return f'''<picture class="{css_class}">
@@ -638,9 +643,9 @@ for idx, fp in enumerate(featured_projects):
     featured_section_html += f"""
     <article class="featured-project-spread {'spread-reversed' if idx % 2 == 1 else ''}">
       <div class="featured-media-col studio-media-stage">
-        <img class="studio-bg-blur" src="{f_hero_webp}" alt="" aria-hidden="true" loading="{'lazy' if idx > 0 else 'eager'}" decoding="async">
+        <img class="studio-bg-blur" src="{f_hero_webp}" alt="" aria-hidden="true" loading="eager" decoding="async">
         <a href="projects/{f_pid}.html" class="media-link" aria-label="View documentation for {f_title}">
-          {picture_tag(f_hero, f"{f_title} architectural photograph", "featured-picture", is_lazy=(idx > 0))}
+          {picture_tag(f_hero, f"{f_title} architectural photograph", "featured-picture", is_lazy=False, fetch_high=(idx == 0))}
         </a>
         <button type="button" class="card-quick-view-btn" data-project-id="{f_pid}" aria-label="Quick full-view gallery for {f_title}" title="Full View &amp; Gallery ({len(f_images)} plates)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -766,9 +771,9 @@ for p in PROJECTS:
     cards_html += f"""
     <article class="project-card" data-id="{p_id}" data-category="{p_cat}" data-featured="{p_is_feat}" data-country="{p_country}" data-status="{p_status}" data-status-type="{p_status_type}" data-title="{p_title.lower()}" data-city="{p_city.lower()}" data-client="{p_client.lower()}">
       <div class="card-media-wrapper studio-media-stage">
-        <img class="studio-bg-blur" src="{p_hero_webp}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="studio-bg-blur" src="{p_hero_webp}" alt="" aria-hidden="true" loading="eager" decoding="async">
         <a href="projects/{p_id}.html" class="card-media-link" aria-label="Open documentation for {p_title}">
-          {picture_tag(p_hero, f"{p_title} architectural photograph", "card-picture", is_lazy=True)}
+          {picture_tag(p_hero, f"{p_title} architectural photograph", "card-picture", is_lazy=False, fetch_high=False)}
         </a>
         <button type="button" class="card-quick-view-btn" data-project-id="{p_id}" aria-label="Quick full-view gallery for {p_title}" title="Full View &amp; Gallery ({len(p_images)} plates)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
