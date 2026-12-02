@@ -1,45 +1,71 @@
 /**
  * IVY ARCHITECTURE & CONSTRUCTION — INTERACTIVE CONTROLLER
  * Handles:
- * 1. Hybrid Project Card Grid Category Tabs & Instant Live Search
- * 2. Complete Project Index Table Ledger Dynamic Multi-Filter
- * 3. Theme Toggle (Dark / Light with LocalStorage Persistence)
- * 4. 4-Field Consultation Brief Form Submission & Mailto / WhatsApp Routing
- * 5. Smooth Anchor Scrolling & Accessibility Enhancements
+ * 1. Theme Toggle (Dark / Light with LocalStorage Persistence)
+ * 2. Hybrid Project Card Grid Category Tabs, Live Search, Region & Status Filters
+ * 3. Interactive Full-View Architectural Lightbox Modal (Cards, Featured & Detail Plates)
+ * 4. Header Scroll Progress Bar, Glassmorphism & Active Section Scroll Spy
+ * 5. Animated Practice Ledger Counters & Smooth Scroll Reveals
+ * 6. Mobile Navigation Drawer & Smooth Anchor Scrolling
  */
 
 (function () {
   'use strict';
+
+  const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // State Management
   const state = {
     theme: localStorage.getItem('ivy-editorial-theme') || 'dark',
     activeCategory: 'all',
     searchQuery: '',
-    tableSector: 'all',
-    tableCountry: 'all',
-    tableStatus: 'all'
+    countryFilter: 'all',
+    statusFilter: 'all',
+    lightbox: {
+      isOpen: false,
+      project: null,
+      index: 0,
+      lastFocused: null
+    }
   };
 
-  // DOM Elements
+  // DOM References
   const dom = {
     html: document.documentElement,
+    header: document.querySelector('.editorial-header'),
+    scrollProgress: document.getElementById('headerScrollProgress'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
-    // Hybrid Card Grid
+    navItems: document.querySelectorAll('.editorial-nav .nav-item'),
+    // Hybrid Card Grid & Multi-Filters
     categoryTabs: document.querySelectorAll('.category-tab-btn'),
     projectSearchInput: document.getElementById('projectSearchInput'),
+    countrySelect: document.getElementById('portfolioCountryFilter'),
+    statusSelect: document.getElementById('portfolioStatusFilter'),
+    resetFiltersBtn: document.getElementById('resetPortfolioFilters'),
+    emptyResetBtn: document.getElementById('emptyResetBtn'),
+    emptyState: document.getElementById('portfolioEmptyState'),
     gridCountIndicator: document.getElementById('gridCountIndicator'),
     projectCards: document.querySelectorAll('.project-card'),
-    // Table Ledger
-    filterSector: document.getElementById('filterSector'),
-    filterCountry: document.getElementById('filterCountry'),
-    filterStatus: document.getElementById('filterStatus'),
-    resetFiltersBtn: document.getElementById('resetFiltersBtn'),
-    indexCountIndicator: document.getElementById('indexCountIndicator'),
-    indexRows: document.querySelectorAll('.index-row'),
-    // Form
+    // Form (if present)
     consultationBriefForm: document.getElementById('consultationBriefForm'),
-    formFeedbackBanner: document.getElementById('formFeedbackBanner')
+    formFeedbackBanner: document.getElementById('formFeedbackBanner'),
+    // Lightbox
+    lightbox: document.getElementById('ivyLightbox'),
+    lightboxBackdrop: document.getElementById('lightboxBackdrop'),
+    lightboxCloseBtn: document.getElementById('lightboxCloseBtn'),
+    lightboxPrevBtn: document.getElementById('lightboxPrevBtn'),
+    lightboxNextBtn: document.getElementById('lightboxNextBtn'),
+    lightboxImage: document.getElementById('lightboxImage'),
+    lightboxBackdropBlur: document.getElementById('lightboxBackdropBlur'),
+    lightboxCode: document.getElementById('lightboxCode'),
+    lightboxTypology: document.getElementById('lightboxTypology'),
+    lightboxStatus: document.getElementById('lightboxStatus'),
+    lightboxCounter: document.getElementById('lightboxCounter'),
+    lightboxTitle: document.getElementById('lightboxTitle'),
+    lightboxLocation: document.getElementById('lightboxLocation'),
+    lightboxThumbs: document.getElementById('lightboxThumbs'),
+    lightboxDossierLink: document.getElementById('lightboxDossierLink')
   };
 
   // ============================================================================
@@ -69,16 +95,15 @@
   }
 
   // ============================================================================
-  // 2. HYBRID CARD GRID FILTERING & LIVE SEARCH
+  // 2. HYBRID CARD GRID MULTI-FILTERING & LIVE SEARCH
   // ============================================================================
   function initCardGrid() {
     if (!dom.projectCards || dom.projectCards.length === 0) return;
 
-    // Category Tabs click handler
     if (dom.categoryTabs) {
-      dom.categoryTabs.forEach(btn => {
+      dom.categoryTabs.forEach((btn) => {
         btn.addEventListener('click', () => {
-          dom.categoryTabs.forEach(b => {
+          dom.categoryTabs.forEach((b) => {
             b.classList.remove('active');
             b.setAttribute('aria-selected', 'false');
           });
@@ -91,13 +116,53 @@
       });
     }
 
-    // Live Instant Search input handler
     if (dom.projectSearchInput) {
       dom.projectSearchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value.trim().toLowerCase();
         applyGridFilter();
       });
     }
+
+    if (dom.countrySelect) {
+      dom.countrySelect.addEventListener('change', (e) => {
+        state.countryFilter = e.target.value || 'all';
+        applyGridFilter();
+      });
+    }
+
+    if (dom.statusSelect) {
+      dom.statusSelect.addEventListener('change', (e) => {
+        state.statusFilter = e.target.value || 'all';
+        applyGridFilter();
+      });
+    }
+
+    if (dom.resetFiltersBtn) {
+      dom.resetFiltersBtn.addEventListener('click', resetAllPortfolioFilters);
+    }
+    if (dom.emptyResetBtn) {
+      dom.emptyResetBtn.addEventListener('click', resetAllPortfolioFilters);
+    }
+
+    applyGridFilter();
+  }
+
+  function resetAllPortfolioFilters() {
+    state.activeCategory = 'all';
+    state.searchQuery = '';
+    state.countryFilter = 'all';
+    state.statusFilter = 'all';
+
+    if (dom.categoryTabs) {
+      dom.categoryTabs.forEach((b) => {
+        const isAll = b.getAttribute('data-category') === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-selected', isAll ? 'true' : 'false');
+      });
+    }
+    if (dom.projectSearchInput) dom.projectSearchInput.value = '';
+    if (dom.countrySelect) dom.countrySelect.value = 'all';
+    if (dom.statusSelect) dom.statusSelect.value = 'all';
 
     applyGridFilter();
   }
@@ -106,35 +171,36 @@
     let visibleCount = 0;
     const totalCount = dom.projectCards.length;
 
-    dom.projectCards.forEach(card => {
+    dom.projectCards.forEach((card) => {
       const cat = card.getAttribute('data-category') || '';
       const isFeatured = card.getAttribute('data-featured') === 'true';
       const title = card.getAttribute('data-title') || '';
       const city = card.getAttribute('data-city') || '';
       const country = card.getAttribute('data-country') || '';
+      const statusType = card.getAttribute('data-status-type') || '';
       const client = card.getAttribute('data-client') || '';
 
-      // 1. Category Tab match
       let matchCategory = false;
       if (state.activeCategory === 'all') {
         matchCategory = true;
       } else if (state.activeCategory === 'featured') {
         matchCategory = isFeatured;
       } else if (state.activeCategory === 'education') {
-        matchCategory = (cat === 'education' || cat === 'healthcare');
+        matchCategory = cat === 'education' || cat === 'healthcare';
       } else {
-        matchCategory = (cat === state.activeCategory);
+        matchCategory = cat === state.activeCategory;
       }
 
-      // 2. Search Query match
+      const matchCountry = state.countryFilter === 'all' || country === state.countryFilter;
+      const matchStatus = state.statusFilter === 'all' || statusType === state.statusFilter;
+
       let matchSearch = true;
       if (state.searchQuery) {
-        const query = state.searchQuery;
         const haystack = `${title} ${city} ${country} ${client} ${cat}`.toLowerCase();
-        matchSearch = haystack.includes(query);
+        matchSearch = haystack.includes(state.searchQuery);
       }
 
-      if (matchCategory && matchSearch) {
+      if (matchCategory && matchCountry && matchStatus && matchSearch) {
         card.style.display = '';
         visibleCount++;
       } else {
@@ -145,78 +211,364 @@
     if (dom.gridCountIndicator) {
       dom.gridCountIndicator.textContent = `Showing ${visibleCount} of ${totalCount} projects`;
     }
-  }
 
-  // ============================================================================
-  // 3. TABLE LEDGER MULTI-FILTER (SECTOR, COUNTRY, STATUS)
-  // ============================================================================
-  function initTableLedger() {
-    if (!dom.indexRows || dom.indexRows.length === 0) return;
-
-    if (dom.filterSector) {
-      dom.filterSector.addEventListener('change', (e) => {
-        state.tableSector = e.target.value;
-        applyTableFilter();
-      });
-    }
-
-    if (dom.filterCountry) {
-      dom.filterCountry.addEventListener('change', (e) => {
-        state.tableCountry = e.target.value;
-        applyTableFilter();
-      });
-    }
-
-    if (dom.filterStatus) {
-      dom.filterStatus.addEventListener('change', (e) => {
-        state.tableStatus = e.target.value;
-        applyTableFilter();
-      });
-    }
+    const hasActiveFilter =
+      state.activeCategory !== 'all' ||
+      state.searchQuery !== '' ||
+      state.countryFilter !== 'all' ||
+      state.statusFilter !== 'all';
 
     if (dom.resetFiltersBtn) {
-      dom.resetFiltersBtn.addEventListener('click', () => {
-        state.tableSector = 'all';
-        state.tableCountry = 'all';
-        state.tableStatus = 'all';
-        if (dom.filterSector) dom.filterSector.value = 'all';
-        if (dom.filterCountry) dom.filterCountry.value = 'all';
-        if (dom.filterStatus) dom.filterStatus.value = 'all';
-        applyTableFilter();
+      dom.resetFiltersBtn.hidden = !hasActiveFilter;
+    }
+    if (dom.emptyState) {
+      dom.emptyState.hidden = visibleCount > 0;
+    }
+  }
+
+  // ============================================================================
+  // 3. INTERACTIVE FULL-VIEW ARCHITECTURAL LIGHTBOX
+  // ============================================================================
+  function initLightbox() {
+    if (!dom.lightbox) return;
+
+    // Load manifest (homepage) or single-project gallery data (detail page)
+    let projectsMap = null;
+    const manifestEl = document.getElementById('ivyProjectsManifest');
+    if (manifestEl) {
+      try {
+        projectsMap = JSON.parse(manifestEl.textContent || '{}');
+      } catch (e) {
+        projectsMap = null;
+      }
+    }
+
+    let detailProject = null;
+    const detailEl = document.getElementById('ivyProjectGalleryData');
+    if (detailEl) {
+      try {
+        detailProject = JSON.parse(detailEl.textContent || 'null');
+      } catch (e) {
+        detailProject = null;
+      }
+    }
+
+    // Homepage quick-view buttons (cards & featured spreads)
+    if (projectsMap) {
+      document.querySelectorAll('.card-quick-view-btn[data-project-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const pid = btn.getAttribute('data-project-id');
+          if (pid && projectsMap[pid]) {
+            openLightbox(projectsMap[pid], 0, btn);
+          }
+        });
       });
     }
 
-    applyTableFilter();
-  }
+    // Project detail page plates & hero click-to-zoom
+    if (detailProject) {
+      document.querySelectorAll('.project-hero-stage, .gallery-media-stage').forEach((stage) => {
+        stage.addEventListener('click', (e) => {
+          const idx = parseInt(stage.getAttribute('data-gallery-index') || '0', 10) || 0;
+          const zoomBtn = e.target.closest('.gallery-zoom-btn');
+          openLightbox(detailProject, idx, zoomBtn || stage);
+        });
+      });
+    }
 
-  function applyTableFilter() {
-    let visibleRows = 0;
-    const totalRows = dom.indexRows.length;
+    if (dom.lightboxCloseBtn) {
+      dom.lightboxCloseBtn.addEventListener('click', closeLightbox);
+    }
+    if (dom.lightboxBackdrop) {
+      dom.lightboxBackdrop.addEventListener('click', closeLightbox);
+    }
+    if (dom.lightboxPrevBtn) {
+      dom.lightboxPrevBtn.addEventListener('click', () => stepLightbox(-1));
+    }
+    if (dom.lightboxNextBtn) {
+      dom.lightboxNextBtn.addEventListener('click', () => stepLightbox(1));
+    }
 
-    dom.indexRows.forEach(row => {
-      const sector = row.getAttribute('data-sector') || '';
-      const country = row.getAttribute('data-country') || '';
-      const status = row.getAttribute('data-status') || '';
-
-      const matchSector = state.tableSector === 'all' || sector === state.tableSector;
-      const matchCountry = state.tableCountry === 'all' || country === state.tableCountry;
-      const matchStatus = state.tableStatus === 'all' || status === state.tableStatus;
-
-      if (matchSector && matchCountry && matchStatus) {
-        row.style.display = '';
-        visibleRows++;
-      } else {
-        row.style.display = 'none';
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (!state.lightbox.isOpen) return;
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowLeft') {
+        stepLightbox(-1);
+      } else if (e.key === 'ArrowRight') {
+        stepLightbox(1);
       }
     });
 
-    if (dom.indexCountIndicator) {
-      dom.indexCountIndicator.textContent = `Showing ${visibleRows} of ${totalRows} commissions`;
+    // Touch swipe navigation on mobile & tablet
+    let touchStartX = 0;
+    const stageEl = dom.lightbox.querySelector('.ivy-lightbox-stage');
+    if (stageEl) {
+      stageEl.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          touchStartX = e.changedTouches[0].clientX;
+        }
+      }, { passive: true });
+
+      stageEl.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 48) {
+          stepLightbox(deltaX > 0 ? -1 : 1);
+        }
+      }, { passive: true });
+    }
+  }
+
+  function openLightbox(project, startIndex, triggerEl) {
+    if (!dom.lightbox || !project) return;
+    state.lightbox.isOpen = true;
+    state.lightbox.project = project;
+    state.lightbox.index = Math.max(0, Math.min(startIndex || 0, (project.images || []).length - 1));
+    state.lightbox.lastFocused = triggerEl || document.activeElement;
+
+    if (dom.lightboxCode) dom.lightboxCode.textContent = project.code || '';
+    if (dom.lightboxTypology) dom.lightboxTypology.textContent = project.typology || '';
+    if (dom.lightboxStatus) {
+      dom.lightboxStatus.textContent = project.status || '';
+      dom.lightboxStatus.className = `status-pill status-${project.statusType || 'design'}`;
+    }
+    if (dom.lightboxTitle) dom.lightboxTitle.textContent = project.title || '';
+    if (dom.lightboxLocation) {
+      const parts = [project.location, project.scale].filter(Boolean);
+      dom.lightboxLocation.textContent = parts.join(' · ');
+    }
+    if (dom.lightboxDossierLink) {
+      if (project.href) {
+        dom.lightboxDossierLink.href = project.href;
+        dom.lightboxDossierLink.style.display = 'inline-flex';
+      } else {
+        dom.lightboxDossierLink.style.display = 'none';
+      }
+    }
+
+    renderLightboxThumbs();
+    renderLightboxPlate();
+
+    dom.lightbox.classList.add('is-open');
+    dom.lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    if (dom.lightboxCloseBtn) {
+      dom.lightboxCloseBtn.focus({ preventScroll: true });
+    }
+  }
+
+  function closeLightbox() {
+    if (!dom.lightbox || !state.lightbox.isOpen) return;
+    state.lightbox.isOpen = false;
+    dom.lightbox.classList.remove('is-open');
+    dom.lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+
+    if (state.lightbox.lastFocused && typeof state.lightbox.lastFocused.focus === 'function') {
+      state.lightbox.lastFocused.focus({ preventScroll: true });
+    }
+  }
+
+  function stepLightbox(delta) {
+    const imgs = (state.lightbox.project && state.lightbox.project.images) || [];
+    if (imgs.length <= 1) return;
+    state.lightbox.index = (state.lightbox.index + delta + imgs.length) % imgs.length;
+    renderLightboxPlate();
+  }
+
+  function renderLightboxThumbs() {
+    if (!dom.lightboxThumbs || !state.lightbox.project) return;
+    const imgs = state.lightbox.project.images || [];
+    const fallbacks = state.lightbox.project.fallbackImages || imgs;
+    dom.lightboxThumbs.innerHTML = '';
+
+    if (imgs.length <= 1) {
+      dom.lightboxThumbs.style.display = 'none';
+      return;
+    }
+
+    dom.lightboxThumbs.style.display = 'flex';
+    imgs.forEach((src, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `lightbox-thumb-btn${idx === state.lightbox.index ? ' is-active' : ''}`;
+      btn.setAttribute('aria-label', `View plate ${idx + 1}`);
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.onerror = () => {
+        if (fallbacks[idx] && img.src !== fallbacks[idx]) img.src = fallbacks[idx];
+      };
+
+      btn.appendChild(img);
+      btn.addEventListener('click', () => {
+        state.lightbox.index = idx;
+        renderLightboxPlate();
+      });
+      dom.lightboxThumbs.appendChild(btn);
+    });
+  }
+
+  function renderLightboxPlate() {
+    const project = state.lightbox.project;
+    if (!project) return;
+    const imgs = project.images || [];
+    const fallbacks = project.fallbackImages || imgs;
+    const idx = state.lightbox.index;
+    const src = imgs[idx] || '';
+    const fallback = fallbacks[idx] || src;
+
+    if (dom.lightboxImage) {
+      dom.lightboxImage.style.opacity = '0.35';
+      dom.lightboxImage.onerror = () => {
+        if (fallback && dom.lightboxImage.src !== fallback) {
+          dom.lightboxImage.src = fallback;
+        }
+      };
+      dom.lightboxImage.onload = () => {
+        dom.lightboxImage.style.opacity = '1';
+      };
+      dom.lightboxImage.src = src;
+      dom.lightboxImage.alt = `${project.title || 'Project'} — Plate ${idx + 1}`;
+    }
+
+    if (dom.lightboxBackdropBlur) {
+      dom.lightboxBackdropBlur.src = src;
+    }
+
+    if (dom.lightboxCounter) {
+      const cur = String(idx + 1).padStart(2, '0');
+      const total = String(imgs.length || 1).padStart(2, '0');
+      dom.lightboxCounter.textContent = `${cur} / ${total}`;
+    }
+
+    const disableNav = imgs.length <= 1;
+    if (dom.lightboxPrevBtn) dom.lightboxPrevBtn.disabled = disableNav;
+    if (dom.lightboxNextBtn) dom.lightboxNextBtn.disabled = disableNav;
+
+    if (dom.lightboxThumbs) {
+      dom.lightboxThumbs.querySelectorAll('.lightbox-thumb-btn').forEach((btn, bIdx) => {
+        btn.classList.toggle('is-active', bIdx === idx);
+      });
     }
   }
 
   // ============================================================================
-  // 4. CONSULTATION BRIEF FORM HANDLER
+  // 4. HEADER SCROLL PROGRESS, GLASS STATE & ACTIVE SECTION SCROLL SPY
+  // ============================================================================
+  function initScrollEnhancements() {
+    const sectionItems = [];
+    if (dom.navItems && dom.navItems.length > 0) {
+      dom.navItems.forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('#')) {
+          const sec = document.querySelector(href);
+          if (sec) sectionItems.push({ sec, link });
+        }
+      });
+    }
+
+    function onScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+      if (dom.scrollProgress) {
+        dom.scrollProgress.style.width = `${pct.toFixed(2)}%`;
+      }
+      if (dom.header) {
+        dom.header.classList.toggle('is-scrolled', scrollTop > 24);
+      }
+
+      if (sectionItems.length > 0) {
+        const probeY = scrollTop + 140;
+        let current = sectionItems[0];
+        for (let i = 0; i < sectionItems.length; i++) {
+          if (sectionItems[i].sec.offsetTop <= probeY) {
+            current = sectionItems[i];
+          }
+        }
+        sectionItems.forEach(({ link }) => {
+          link.classList.toggle('is-active', link === current.link);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ============================================================================
+  // 5. ANIMATED PRACTICE LEDGER STATS & SCROLL REVEAL
+  // ============================================================================
+  function initAnimatedMetricsAndReveals() {
+    const statEls = document.querySelectorAll('.stat-figure[data-count-target]');
+    if (statEls.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+      const statObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            obs.unobserve(el);
+            animateCounter(el);
+          });
+        },
+        { threshold: 0.35 }
+      );
+      statEls.forEach((el) => statObserver.observe(el));
+    }
+
+    const revealTargets = document.querySelectorAll(
+      '.featured-project-spread, .service-list-item, .credential-entry, .leader-text-block'
+    );
+    if (revealTargets.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      revealTargets.forEach((el) => {
+        el.classList.add('reveal-ready');
+        revealObserver.observe(el);
+      });
+    }
+  }
+
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-count-target') || '0', 10);
+    const pad = parseInt(el.getAttribute('data-count-pad') || '0', 10);
+    const suffix = el.getAttribute('data-count-suffix') || '';
+    if (!target) return;
+
+    const duration = 900;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      const formatted = pad > 0 ? String(current).padStart(pad, '0') : String(current);
+      el.textContent = `${formatted}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ============================================================================
+  // 6. CONSULTATION BRIEF FORM HANDLER (OPTIONAL IF PRESENT)
   // ============================================================================
   function initForm() {
     if (!dom.consultationBriefForm) return;
@@ -234,29 +586,17 @@
         return;
       }
 
-      // Format email transmission
-      const subject = encodeURIComponent(`IVY Commission Brief: ${sector} &mdash; ${name}`);
+      const subject = encodeURIComponent(`IVY Commission Brief: ${sector} — ${name}`);
       const body = encodeURIComponent(
-        `Dear IVY Architecture & Construction Partners,
-
-` +
-        `Client Name & Organization: ${name}
-` +
-        `Direct Contact: ${contact}
-` +
-        `Sector / Typology: ${sector}
-
-` +
-        `Project Scope & Target Timeline:
-${brief}
-
-` +
-        `---
-Transmitted via IVY Integrated Architecture Portfolio Monograph`
+        `Dear IVY Architecture & Construction Partners,\n\n` +
+        `Client Name & Organization: ${name}\n` +
+        `Direct Contact: ${contact}\n` +
+        `Sector / Typology: ${sector}\n\n` +
+        `Project Scope & Target Timeline:\n${brief}\n\n` +
+        `---\nTransmitted via IVY Integrated Architecture Portfolio Monograph`
       );
 
       const mailtoUrl = `mailto:info@ivyconstruction.com?subject=${subject}&body=${body}`;
-      
       showFormFeedback('Brief prepared. Opening executive partner mail client...', 'success');
 
       setTimeout(() => {
@@ -279,7 +619,7 @@ Transmitted via IVY Integrated Architecture Portfolio Monograph`
   }
 
   // ============================================================================
-  // 5. SMOOTH SCROLLING WITH OFFSET FOR STICKY HEADER & BACK TO TOP
+  // 7. SMOOTH SCROLLING WITH OFFSET FOR STICKY HEADER & BACK TO TOP
   // ============================================================================
   function initSmoothScroll() {
     const backToTop = document.getElementById('footerBackToTop');
@@ -287,12 +627,12 @@ Transmitted via IVY Integrated Architecture Portfolio Monograph`
       backToTop.addEventListener('click', () => {
         window.scrollTo({
           top: 0,
-          behavior: 'smooth'
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
         });
       });
     }
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
         if (targetId === '#' || targetId === '#main-content') return;
@@ -305,7 +645,7 @@ Transmitted via IVY Integrated Architecture Portfolio Monograph`
 
           window.scrollTo({
             top: offsetPosition,
-            behavior: 'smooth'
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
           });
         }
       });
@@ -313,7 +653,7 @@ Transmitted via IVY Integrated Architecture Portfolio Monograph`
   }
 
   // ============================================================================
-  // 6. MOBILE NAVIGATION DRAWER CONTROLLER
+  // 8. MOBILE NAVIGATION DRAWER CONTROLLER
   // ============================================================================
   function initMobileNav() {
     const menuBtn = document.getElementById('mobileMenuBtn');
@@ -333,6 +673,7 @@ Transmitted via IVY Integrated Architecture Portfolio Monograph`
     }
 
     function closeDrawer() {
+      if (!drawer.classList.contains('open')) return;
       drawer.classList.remove('open');
       drawer.setAttribute('aria-hidden', 'true');
       menuBtn.setAttribute('aria-expanded', 'false');
@@ -344,7 +685,11 @@ Transmitted via IVY Integrated Architecture Portfolio Monograph`
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
     if (backdrop) backdrop.addEventListener('click', closeDrawer);
 
-    links.forEach(link => {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    links.forEach((link) => {
       link.addEventListener('click', closeDrawer);
     });
   }
@@ -353,7 +698,9 @@ Transmitted via IVY Integrated Architecture Portfolio Monograph`
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initCardGrid();
-    initTableLedger();
+    initLightbox();
+    initScrollEnhancements();
+    initAnimatedMetricsAndReveals();
     initForm();
     initSmoothScroll();
     initMobileNav();

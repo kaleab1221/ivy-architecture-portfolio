@@ -221,12 +221,60 @@ def render_mobile_drawer(home_prefix=""):
       <a href="{home_prefix}index.html#contact" class="mobile-nav-item">Contact</a>
     </nav>
     <div class="mobile-nav-contact-footer">
+      <a href="{home_prefix}IVY-CONSTRUCTION-PORTFOLIO.pdf" download class="btn-editorial-primary mobile-drawer-pdf">
+        Monograph PDF
+      </a>
       <a href="https://wa.me/251911234567" target="_blank" rel="noopener noreferrer" class="btn-editorial-whatsapp">
         WhatsApp Bureau &rarr;
       </a>
     </div>
   </div>
   <div id="mobileNavBackdrop" class="mobile-nav-backdrop"></div>"""
+
+def render_lightbox_modal():
+    return """  <!-- Interactive Architectural Full-View Lightbox Modal -->
+  <div id="ivyLightbox" class="ivy-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="ivy-lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="ivy-lightbox-shell">
+      <header class="ivy-lightbox-header">
+        <div class="ivy-lightbox-meta">
+          <span id="lightboxCode" class="lightbox-code-badge">IVY-01</span>
+          <span id="lightboxTypology" class="lightbox-typology">Typology</span>
+          <span id="lightboxStatus" class="status-pill status-completed">Status</span>
+        </div>
+        <div class="ivy-lightbox-controls">
+          <span id="lightboxCounter" class="lightbox-counter">01 / 01</span>
+          <button type="button" id="lightboxCloseBtn" class="lightbox-close-btn" aria-label="Close full view">&times;</button>
+        </div>
+      </header>
+
+      <div class="ivy-lightbox-stage">
+        <button type="button" id="lightboxPrevBtn" class="lightbox-nav-btn prev" aria-label="Previous plate">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <figure class="ivy-lightbox-figure">
+          <img id="lightboxBackdropBlur" class="lightbox-backdrop-blur" src="" alt="" aria-hidden="true">
+          <img id="lightboxImage" class="lightbox-main-img" src="" alt="">
+        </figure>
+
+        <button type="button" id="lightboxNextBtn" class="lightbox-nav-btn next" aria-label="Next plate">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <footer class="ivy-lightbox-footer">
+        <div class="ivy-lightbox-caption-col">
+          <h3 id="lightboxTitle" class="lightbox-title">Project Title</h3>
+          <p id="lightboxLocation" class="lightbox-location">Location &middot; Scale</p>
+        </div>
+        <div id="lightboxThumbs" class="ivy-lightbox-thumbs" role="list" aria-label="Project plates"></div>
+        <a id="lightboxDossierLink" href="#" class="btn-editorial-primary lightbox-dossier-btn">
+          Full Commission Dossier &rarr;
+        </a>
+      </footer>
+    </div>
+  </div>"""
 
 print(f"Loaded {len(PROJECTS)} projects. Building static project pages...")
 
@@ -271,11 +319,30 @@ for i, p in enumerate(PROJECTS):
     gallery_items_html = ""
     for idx, img_path in enumerate(images):
         cap = f"{title} &mdash; Architectural Document {idx+1:02d}"
+        webp_p = f"../{get_webp_path(img_path)}"
         gallery_items_html += f"""
-        <figure class="project-gallery-item">
+        <figure class="project-gallery-item studio-media-stage gallery-media-stage" data-gallery-index="{idx}">
+          <img class="studio-bg-blur" src="{webp_p}" alt="" aria-hidden="true" loading="lazy" decoding="async">
           {picture_tag(img_path, cap, "gallery-picture", is_lazy=(idx > 0), prefix="../")}
+          <button type="button" class="card-quick-view-btn gallery-zoom-btn" data-gallery-index="{idx}" aria-label="Inspect Plate {idx+1:02d} in full view" title="Inspect Full Plate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </button>
           <figcaption class="gallery-caption">{code} / Figure {idx+1:02d} &mdash; {city}, {country}</figcaption>
         </figure>"""
+
+    hero_webp_p = f"../{get_webp_path(hero_image)}"
+    detail_manifest_json = json.dumps({
+        "id": pid,
+        "code": code,
+        "title": title,
+        "typology": typology,
+        "location": location,
+        "scale": scale,
+        "status": status,
+        "statusType": status_type,
+        "images": [f"../{get_webp_path(im)}" for im in images],
+        "fallbackImages": [f"../{im}" for im in images]
+    }, ensure_ascii=False)
 
     page_html = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -364,6 +431,7 @@ for i, p in enumerate(PROJECTS):
         </button>
       </div>
     </div>
+    <div class="header-scroll-progress" id="headerScrollProgress" aria-hidden="true"></div>
   </header>
 
   {render_mobile_drawer("../")}
@@ -395,8 +463,14 @@ for i, p in enumerate(PROJECTS):
     </header>
 
     <section class="project-hero-media">
-      <div class="editorial-container-wide">
-        {picture_tag(hero_image, f"{title} &mdash; Primary Architectural Photograph", "project-hero-picture", is_lazy=False, prefix="../")}
+      <div class="editorial-container editorial-container-wide">
+        <div class="studio-media-stage project-hero-stage" data-gallery-index="0">
+          <img class="studio-bg-blur" src="{hero_webp_p}" alt="" aria-hidden="true" loading="eager" decoding="async">
+          {picture_tag(hero_image, f"{title} &mdash; Primary Architectural Photograph", "project-hero-picture", is_lazy=False, prefix="../")}
+          <button type="button" class="card-quick-view-btn gallery-zoom-btn" data-gallery-index="0" aria-label="Expand full view of {title}" title="Inspect Full Plate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </button>
+        </div>
         <div class="hero-caption-line">
           <span>Figure 01 &mdash; Primary Elevation</span>
           <span>{location}</span>
@@ -527,6 +601,8 @@ for i, p in enumerate(PROJECTS):
 
   {render_professional_footer("../")}
 
+  {render_lightbox_modal()}
+  <script id="ivyProjectGalleryData" type="application/json">{detail_manifest_json}</script>
   <script src="../app.js"></script>
 </body>
 </html>"""
@@ -558,12 +634,22 @@ for idx, fp in enumerate(featured_projects):
     f_hero = fp.get("heroImage") or (f_images[0] if f_images else "")
     f_scope = fp.get("scope", "")
 
+    f_hero_webp = get_webp_path(f_hero)
     featured_section_html += f"""
     <article class="featured-project-spread {'spread-reversed' if idx % 2 == 1 else ''}">
-      <div class="featured-media-col">
+      <div class="featured-media-col studio-media-stage">
+        <img class="studio-bg-blur" src="{f_hero_webp}" alt="" aria-hidden="true" loading="{'lazy' if idx > 0 else 'eager'}" decoding="async">
         <a href="projects/{f_pid}.html" class="media-link" aria-label="View documentation for {f_title}">
           {picture_tag(f_hero, f"{f_title} architectural photograph", "featured-picture", is_lazy=(idx > 0))}
         </a>
+        <button type="button" class="card-quick-view-btn" data-project-id="{f_pid}" aria-label="Quick full-view gallery for {f_title}" title="Full View &amp; Gallery ({len(f_images)} plates)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
       </div>
       <div class="featured-info-col">
         <div class="featured-meta-header">
@@ -641,6 +727,7 @@ CARD_SUMMARIES = {
 
 # Build Complete 4-Column Architectural Project Cards Grid (all 33 projects)
 cards_html = ""
+manifest_projects = {}
 for p in PROJECTS:
     p_id = p["id"]
     p_code = p["code"]
@@ -653,19 +740,44 @@ for p in PROJECTS:
     p_status_type = p.get("statusType", "design")
     p_year = p.get("year", "")
     p_scale = p.get("scale", "")
+    p_location = p.get("location", f"{p_city}, {p_country}")
     p_desc = p.get("description", "")
     p_client = p.get("client", "")
     p_images = p.get("images", [])
     p_hero = p.get("heroImage") or (p_images[0] if p_images else "")
+    p_hero_webp = get_webp_path(p_hero)
     p_is_feat = "true" if p.get("featured", False) else "false"
     p_card_summary = CARD_SUMMARIES.get(p_id, clean_excerpt(p_desc, 175))
 
+    manifest_projects[p_id] = {
+        "id": p_id,
+        "code": p_code,
+        "title": p_title,
+        "typology": p_typology,
+        "location": p_location,
+        "scale": p_scale,
+        "status": p_status,
+        "statusType": p_status_type,
+        "href": f"projects/{p_id}.html",
+        "images": [get_webp_path(im) for im in p_images] if p_images else [p_hero_webp],
+        "fallbackImages": p_images if p_images else [p_hero]
+    }
+
     cards_html += f"""
-    <article class="project-card" data-category="{p_cat}" data-featured="{p_is_feat}" data-country="{p_country}" data-title="{p_title.lower()}" data-city="{p_city.lower()}" data-client="{p_client.lower()}">
-      <div class="card-media-wrapper">
-        <a href="projects/{p_id}.html" aria-label="Open documentation for {p_title}">
+    <article class="project-card" data-id="{p_id}" data-category="{p_cat}" data-featured="{p_is_feat}" data-country="{p_country}" data-status="{p_status}" data-status-type="{p_status_type}" data-title="{p_title.lower()}" data-city="{p_city.lower()}" data-client="{p_client.lower()}">
+      <div class="card-media-wrapper studio-media-stage">
+        <img class="studio-bg-blur" src="{p_hero_webp}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <a href="projects/{p_id}.html" class="card-media-link" aria-label="Open documentation for {p_title}">
           {picture_tag(p_hero, f"{p_title} architectural photograph", "card-picture", is_lazy=True)}
         </a>
+        <button type="button" class="card-quick-view-btn" data-project-id="{p_id}" aria-label="Quick full-view gallery for {p_title}" title="Full View &amp; Gallery ({len(p_images)} plates)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
       </div>
       <div class="card-content-block">
         <h3 class="card-title">
@@ -675,6 +787,8 @@ for p in PROJECTS:
       </div>
     </article>
     """
+
+homepage_manifest_json = json.dumps(manifest_projects, ensure_ascii=False)
 
 documented_clients = sorted(list(set(
     p.get("client") for p in PROJECTS if p.get("client") and "Private" not in p.get("client") and "Confidential" not in p.get("client")
@@ -777,6 +891,7 @@ homepage_html = f"""<!DOCTYPE html>
         </button>
       </div>
     </div>
+    <div class="header-scroll-progress" id="headerScrollProgress" aria-hidden="true"></div>
   </header>
 
   {render_mobile_drawer("")}
@@ -849,15 +964,15 @@ homepage_html = f"""<!DOCTYPE html>
         <!-- Factual Practice Ledger -->
         <div class="editorial-stat-ledger">
           <div class="stat-ledger-item">
-            <span class="stat-figure">33</span>
+            <span class="stat-figure" data-count-target="33" data-count-pad="0">33</span>
             <span class="stat-caption">Commissions Completed &amp; Under Design</span>
           </div>
           <div class="stat-ledger-item">
-            <span class="stat-figure">500k+</span>
+            <span class="stat-figure" data-count-target="500" data-count-suffix="k+">500k+</span>
             <span class="stat-caption">Square Meters Documented &amp; Built</span>
           </div>
           <div class="stat-ledger-item">
-            <span class="stat-figure">03</span>
+            <span class="stat-figure" data-count-target="3" data-count-pad="2">03</span>
             <span class="stat-caption">Operating Regions: Ethiopia, South Sudan, Iraq</span>
           </div>
           <div class="stat-ledger-item">
@@ -929,18 +1044,37 @@ homepage_html = f"""<!DOCTYPE html>
           </button>
         </div>
 
-        <!-- Toolbar: Instant Live Search & Counter -->
+        <!-- Toolbar: Instant Live Search, Region/Status Filters & Counter -->
         <div class="portfolio-toolbar">
-          <div class="project-search-wrapper">
-            <svg class="project-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="search" id="projectSearchInput" class="project-search-input" placeholder="Filter by title, city, client..." aria-label="Search portfolio projects">
+          <div class="portfolio-toolbar-controls">
+            <div class="project-search-wrapper">
+              <svg class="project-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="search" id="projectSearchInput" class="project-search-input" placeholder="Search title, city, client..." aria-label="Search portfolio projects">
+            </div>
+            <select id="portfolioCountryFilter" class="portfolio-filter-select" aria-label="Filter by region">
+              <option value="all">All Regions</option>
+              <option value="Ethiopia">Ethiopia</option>
+              <option value="South Sudan">South Sudan</option>
+              <option value="Iraq">Iraq</option>
+            </select>
+            <select id="portfolioStatusFilter" class="portfolio-filter-select" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="completed">Completed</option>
+              <option value="construction">Under Construction</option>
+              <option value="design">Under Design</option>
+            </select>
+            <button type="button" id="resetPortfolioFilters" class="portfolio-reset-btn" hidden>Reset</button>
           </div>
           <div id="gridCountIndicator" class="portfolio-count-indicator">Showing 33 of 33 projects</div>
         </div>
 
-        <!-- 3-Column Architectural Project Grid with Ambient Glow Shadows -->
+        <!-- 4-Column Architectural Project Grid with Full-View Studio Framing -->
         <div id="projectsGrid" class="projects-grid">
           {cards_html}
+        </div>
+        <div id="portfolioEmptyState" class="portfolio-empty-state" hidden>
+          <p class="portfolio-empty-title">No commissions match the active filters or search query.</p>
+          <button type="button" id="emptyResetBtn" class="btn-editorial-secondary">Reset All Filters</button>
         </div>
       </div>
     </section>
@@ -1112,6 +1246,8 @@ homepage_html = f"""<!DOCTYPE html>
 
   {render_professional_footer("")}
 
+  {render_lightbox_modal()}
+  <script id="ivyProjectsManifest" type="application/json">{homepage_manifest_json}</script>
   <script src="app.js"></script>
 </body>
 </html>"""

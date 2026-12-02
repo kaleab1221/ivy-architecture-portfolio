@@ -514,10 +514,10 @@
       "Heavy equipment maintenance shop"
     ],
     "images": [
-      "images/projects/ivy-15/page_38_img1.jpeg",
-      "images/projects/ivy-15/page_67_img1.jpeg"
+      "images/projects/ivy-15/page_67_img1.jpeg",
+      "images/projects/ivy-15/page_38_img1.jpeg"
     ],
-    "heroImage": "images/projects/ivy-15/page_38_img1.jpeg",
+    "heroImage": "images/projects/ivy-15/page_67_img1.jpeg",
     "structure": "Reinforced Cast-in-Place Concrete Framework",
     "envelope": "High-Performance Glazing with Architectural Masonry",
     "climate": "Passive Solar Shading & Natural Cross Ventilation",
@@ -1048,11 +1048,11 @@
       "Private ground floor carriage garage"
     ],
     "images": [
+      "images/projects/ivy-31/page_75_img3.jpeg",
       "images/projects/ivy-31/page_75_img1.jpeg",
-      "images/projects/ivy-31/page_75_img2.jpeg",
-      "images/projects/ivy-31/page_75_img3.jpeg"
+      "images/projects/ivy-31/page_75_img2.jpeg"
     ],
-    "heroImage": "images/projects/ivy-31/page_75_img1.jpeg",
+    "heroImage": "images/projects/ivy-31/page_75_img3.jpeg",
     "structure": "Reinforced Cast-in-Place Concrete Framework",
     "envelope": "High-Performance Glazing with Architectural Masonry",
     "climate": "Passive Solar Shading & Natural Cross Ventilation",
