@@ -12,6 +12,35 @@
 (function () {
   'use strict';
 
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  function isPageReload() {
+    const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+    if (navEntries && navEntries.length > 0) {
+      return navEntries[0].type === 'reload';
+    }
+    return false;
+  }
+
+  function enforceTopOnReload() {
+    if (isPageReload() || !window.location.hash) {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }
+
+  enforceTopOnReload();
+  window.addEventListener('pageshow', enforceTopOnReload);
+  window.addEventListener('load', () => {
+    if (isPageReload() || !window.location.hash) {
+      setTimeout(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }), 0);
+    }
+  });
+
   const prefersReducedMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

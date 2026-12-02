@@ -2172,17 +2172,18 @@ button {
   transform: none;
 }
 
-/* Sub-Footer Bar with Icon-Only Back to Top */
+/* Sub-Footer Bar with Centered Copyright & Icon-Only Back to Top */
 .footer-bottom-bar {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding-top: clamp(2rem, 3.5vh, 2.75rem);
-  flex-wrap: wrap;
   gap: 1.5rem;
 }
 
 .footer-copyright {
+  grid-column: 2;
+  text-align: center;
   font-family: var(--font-sans);
   font-size: clamp(0.9rem, 0.95vw, 1rem);
   color: var(--text-secondary);
@@ -2219,6 +2220,8 @@ button {
 
 /* The Icon-Only Back to Top Button */
 .footer-back-to-top-icon {
+  grid-column: 3;
+  justify-self: end;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -2267,9 +2270,18 @@ button {
     gap: 2.25rem;
   }
   .footer-bottom-bar {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 1.25rem;
+  }
+  .footer-copyright {
+    grid-column: 1;
+    text-align: center;
+  }
+  .footer-back-to-top-icon {
+    grid-column: 1;
+    justify-self: center;
   }
 }
 
